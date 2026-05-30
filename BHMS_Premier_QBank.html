@@ -1,0 +1,3044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BHMS Premier Question Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --nav-h:70px;
+  --gold:#c9a227;
+  --gold-lt:#e8c44a;
+  --bg:#07060f;
+  --surface:rgba(255,255,255,0.04);
+  --surface2:rgba(255,255,255,0.09);
+  --border:rgba(255,255,255,0.09);
+  --text:#f0eeff;
+  --text2:#9891b8;
+}
+html,body{height:100%;overflow:hidden;background:var(--bg);font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 40% at 15% 0%,rgba(124,58,237,0.15) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 35% at 85% 10%,rgba(201,162,39,0.08) 0%,transparent 60%);
+}
+.navbar{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;
+  background:rgba(7,6,15,0.96);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(201,162,39,0.22);
+  display:flex;align-items:center;padding:0 16px;gap:8px;
+}
+.navbar::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold-lt) 50%,var(--gold) 70%,transparent);
+  opacity:0.7;
+}
+.brand{display:flex;align-items:center;gap:9px;margin-right:8px;flex-shrink:0;}
+.brand-icon{
+  width:34px;height:34px;border-radius:9px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold),#f59e0b);
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+  box-shadow:0 0 14px rgba(201,162,39,0.4);
+}
+.brand-name{font-family:'Cinzel',serif;font-size:12px;font-weight:600;color:var(--gold-lt);letter-spacing:.1em;white-space:nowrap;display:none;}
+@media(min-width:520px){.brand-name{display:block;}}
+.tabs-nav{display:flex;align-items:center;gap:5px;flex:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.tabs-nav::-webkit-scrollbar{display:none;}
+.tab-pill{
+  position:relative;display:flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:999px;border:1px solid var(--border);
+  background:var(--surface);cursor:pointer;white-space:nowrap;flex-shrink:0;
+  transition:all 0.25s ease;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.tab-pill:hover{background:var(--surface2);border-color:rgba(201,162,39,0.3);transform:translateY(-1px);}
+.tab-pill.active{
+  background:linear-gradient(135deg,rgba(201,162,39,0.18),rgba(245,158,11,0.10));
+  border-color:rgba(201,162,39,0.52);
+  box-shadow:0 0 20px rgba(201,162,39,0.2),inset 0 1px 0 rgba(201,162,39,0.2);
+}
+.tab-pill.active .tab-label{color:var(--gold-lt);}
+.tab-pill.active::after{
+  content:'';position:absolute;inset:-1px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(201,162,39,0.2),transparent 60%);
+  animation:pillGlow 2.5s ease-in-out infinite;pointer-events:none;
+}
+@keyframes pillGlow{0%,100%{opacity:0;}50%{opacity:1;}}
+.tab-icon{font-size:14px;flex-shrink:0;}
+.tab-label{font-size:12px;font-weight:600;color:var(--text2);transition:color 0.25s;}
+@media(min-width:480px){.tab-label{font-size:13px;}}
+.tab-indicator{position:fixed;top:var(--nav-h);left:0;right:0;height:2px;z-index:99;pointer-events:none;}
+.tab-bar{height:100%;background:linear-gradient(90deg,#7c3aed,#c9a227,#f97316);transition:all 0.4s cubic-bezier(0.34,1.1,0.64,1);box-shadow:0 0 8px rgba(201,162,39,0.5);}
+.content-area{position:fixed;top:calc(var(--nav-h) + 2px);left:0;right:0;bottom:0;z-index:10;}
+.page-frame{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity 0.3s ease,transform 0.3s ease;}
+.page-frame.active{opacity:1;pointer-events:all;transform:translateY(0);}
+.page-frame iframe{width:100%;height:100%;border:none;display:block;}
+.loader{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;background:var(--bg);z-index:5;transition:opacity 0.4s;
+}
+.loader.done{opacity:0;pointer-events:none;}
+.loader-ring{width:42px;height:42px;border-radius:50%;border:3px solid rgba(255,255,255,0.07);border-top-color:var(--gold);animation:spin .85s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loader-text{font-size:13px;color:var(--text2);font-weight:500;}
+.scroll-top{
+  position:fixed;bottom:20px;right:16px;z-index:200;
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#f59e0b);
+  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 18px rgba(201,162,39,0.35);
+  opacity:0;transform:scale(0.8);transition:all 0.28s cubic-bezier(0.34,1.3,0.64,1);pointer-events:none;
+}
+.scroll-top.show{opacity:1;transform:scale(1);pointer-events:all;}
+.scroll-top:hover{transform:scale(1.1);}
+.scroll-top svg{stroke:#07060f;}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="brand">
+    <div class="brand-icon">🎓</div>
+    <span class="brand-name">BHMS Premier</span>
+  </div>
+  <div class="tabs-nav">
+    <div class="tab-pill active" data-tab="1" onclick="switchTab(1)">
+      <span class="tab-icon">🏥</span><span class="tab-label">Community Med</span>
+    </div>
+    <div class="tab-pill" data-tab="2" onclick="switchTab(2)">
+      <span class="tab-icon">🌿</span><span class="tab-label">Materia Medica</span>
+    </div>
+    <div class="tab-pill" data-tab="3" onclick="switchTab(3)">
+      <span class="tab-icon">📋</span><span class="tab-label">Comm Med II</span>
+    </div>
+    <div class="tab-pill" data-tab="4" onclick="switchTab(4)">
+      <span class="tab-icon">⚗️</span><span class="tab-label">Organon &amp; Phil</span>
+    </div>
+  </div>
+</nav>
+
+<div class="tab-indicator"><div class="tab-bar" id="tabBar"></div></div>
+
+<div class="content-area">
+  <div class="page-frame active" id="frame1">
+    <div class="loader" id="loader1"><div class="loader-ring"></div><div class="loader-text">Loading Community Medicine…</div></div>
+    <iframe id="iframe1" title="Tab 1"></iframe>
+  </div>
+  <div class="page-frame" id="frame2">
+    <div class="loader" id="loader2"><div class="loader-ring"></div><div class="loader-text">Loading Materia Medica…</div></div>
+    <iframe id="iframe2" title="Tab 2"></iframe>
+  </div>
+  <div class="page-frame" id="frame3">
+    <div class="loader" id="loader3"><div class="loader-ring"></div><div class="loader-text">Loading Comm Med II…</div></div>
+    <iframe id="iframe3" title="Tab 3"></iframe>
+  </div>
+  <div class="page-frame" id="frame4">
+    <div class="loader" id="loader4"><div class="loader-ring"></div><div class="loader-text">Loading Organon…</div></div>
+    <iframe id="iframe4" title="Tab 4"></iframe>
+  </div>
+</div>
+
+<button class="scroll-top" id="scrollTop" onclick="scrollActiveTop()">
+  <svg width="17" height="17" fill="none" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- PAGE STORES: safe text/plain containers, only </script> escaped as <\/script> -->
+<script type="text/plain" id="p1"><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Community Medicine – Repeated Questions Bank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0D0A1A;
+    --card-bg: linear-gradient(135deg, #FFFBF6, #FFF4E8);
+    --orange: #FB923C;
+    --amber: #FBBF24;
+    --violet: #8B5CF6;
+    --cyan: #22D3EE;
+    --red: #EF4444;
+    --teal: #14B8A6;
+    --border: rgba(251,146,60,0.35);
+    --text-main: #1C1410;
+    --text-muted: #78716C;
+    --radius: 22px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── AMBIENT GLOWS ── */
+  .bg-glows {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  }
+  .bg-glows span {
+    position: absolute; border-radius: 50%; filter: blur(120px);
+  }
+  .glow-1 { top:-10%; left:-10%; width:60%; height:60%; background: rgba(109,40,217,0.28); }
+  .glow-2 { top:20%; right:-15%; width:50%; height:50%; background: rgba(234,88,12,0.18); }
+  .glow-3 { bottom:-10%; left:20%; width:60%; height:40%; background: rgba(30,64,175,0.18); }
+
+  /* ── WRAPPER ── */
+  .wrapper {
+    position: relative; z-index: 1;
+    max-width: 680px; margin: 0 auto;
+    padding: 0 16px 80px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    padding: 48px 0 36px;
+    animation: fadeDown 0.7s ease both;
+  }
+  .badge-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 18px; border-radius: 999px;
+    border: 1px solid rgba(139,92,246,0.4);
+    background: rgba(139,92,246,0.12);
+    backdrop-filter: blur(8px);
+    margin-bottom: 20px;
+    animation: float 4s ease-in-out infinite;
+  }
+  .badge-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #A78BFA;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .badge-text {
+    font-family: 'Sora', sans-serif;
+    font-size: 10px; font-weight: 700;
+    color: #C4B5FD;
+    letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .header h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 900; color: #fff;
+    line-height: 1.15; margin-bottom: 6px;
+  }
+  .header h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(17px, 3.5vw, 22px);
+    font-weight: 800;
+    background: linear-gradient(90deg, #FB923C, #FBBF24);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 14px;
+  }
+  .header p {
+    font-size: 13px; color: #9CA3AF;
+    max-width: 280px; margin: 0 auto 28px; line-height: 1.65;
+  }
+
+  /* ── STATS PILLS ── */
+  .stats-row {
+    display: flex; align-items: center; justify-content: center;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 0;
+  }
+  .stat-pill {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 16px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.06);
+    font-size: 12px; font-weight: 600; color: #E5E7EB;
+  }
+  .stat-pill svg { opacity: 0.7; }
+  .stat-pill strong { color: #FB923C; }
+
+  /* ── TABS ── */
+  .tabs-section { margin: 32px 0 20px; }
+  .tabs-label {
+    font-size: 11px; font-weight: 700; color: #6B7280;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 10px;
+  }
+  .tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  }
+  .tab-btn {
+    position: relative; padding: 14px 8px;
+    border-radius: 18px; border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04);
+    cursor: pointer; transition: all 0.25s ease;
+    text-align: center; overflow: hidden;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+  .tab-btn.active { border-color: transparent; }
+  .tab-btn.active::before {
+    content: ''; position: absolute; inset: 0; opacity: 0.12;
+    border-radius: inherit;
+  }
+  .tab-15.active { background: linear-gradient(135deg, rgba(251,146,60,0.22), rgba(239,68,68,0.22)); border-color: rgba(251,146,60,0.5); }
+  .tab-5.active  { background: linear-gradient(135deg, rgba(139,92,246,0.22), rgba(124,58,237,0.22)); border-color: rgba(139,92,246,0.5); }
+  .tab-2.active  { background: linear-gradient(135deg, rgba(34,211,238,0.18), rgba(59,130,246,0.18)); border-color: rgba(34,211,238,0.45); }
+  .tab-icon {
+    width: 32px; height: 32px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 8px;
+    font-size: 16px;
+  }
+  .tab-15 .tab-icon { background: linear-gradient(135deg,#FB923C,#EF4444); }
+  .tab-5  .tab-icon { background: linear-gradient(135deg,#8B5CF6,#7C3AED); }
+  .tab-2  .tab-icon { background: linear-gradient(135deg,#22D3EE,#3B82F6); }
+  .tab-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 15px; font-weight: 800; color: #fff; display: block;
+  }
+  .tab-count {
+    font-size: 11px; color: #9CA3AF; font-weight: 500; margin-top: 2px; display: block;
+  }
+
+  /* ── CONTROLS ── */
+  .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .search-wrap {
+    position: relative;
+  }
+  .search-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    opacity: 0.45; pointer-events: none;
+  }
+  .search-input {
+    width: 100%; padding: 13px 16px 13px 42px;
+    border-radius: 16px; border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.07);
+    color: #fff; font-size: 14px; font-family: inherit;
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+  }
+  .search-input::placeholder { color: #6B7280; }
+  .search-input:focus { border-color: rgba(251,146,60,0.55); background: rgba(255,255,255,0.1); }
+
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 7px 16px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
+    color: #9CA3AF; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s ease;
+    font-family: inherit;
+  }
+  .filter-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .filter-btn.active {
+    background: linear-gradient(135deg, #FB923C, #FBBF24);
+    border-color: transparent; color: #fff;
+    box-shadow: 0 4px 14px rgba(251,146,60,0.35);
+  }
+
+  /* ── RESULTS LABEL ── */
+  .results-label {
+    font-size: 12px; color: #6B7280; margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .results-label strong { color: #FB923C; }
+
+  /* ── QUESTION CARDS ── */
+  .cards-list { display: flex; flex-direction: column; gap: 14px; }
+
+  .qcard {
+    position: relative;
+    background: linear-gradient(135deg, #FFFBF6, #FFF4E8);
+    border-radius: var(--radius);
+    border: 1px solid rgba(251,146,60,0.3);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    animation: fadeUp 0.4s ease both;
+  }
+  .qcard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 40px rgba(251,146,60,0.2), 0 2px 8px rgba(0,0,0,0.14);
+  }
+  .qcard.expanded {
+    box-shadow: 0 8px 40px rgba(251,146,60,0.22), 0 2px 8px rgba(0,0,0,0.12);
+  }
+  .qcard-accent { height: 4px; width: 100%; }
+  .accent-high   { background: linear-gradient(90deg, #FB923C, #EF4444); }
+  .accent-medium { background: linear-gradient(90deg, #FBBF24, #F59E0B); }
+  .accent-low    { background: linear-gradient(90deg, #34D399, #14B8A6); }
+
+  .qcard-body { padding: 18px 18px 16px; }
+  .qcard-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .qcard-left { flex: 1; min-width: 0; }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 11px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; font-family: 'Sora', sans-serif;
+  }
+  .badge-high   { background: linear-gradient(90deg, #FB923C, #EF4444); color: #fff; }
+  .badge-medium { background: linear-gradient(90deg, #FBBF24, #F59E0B); color: #fff; }
+  .badge-low    { background: linear-gradient(90deg, #34D399, #14B8A6); color: #fff; }
+  .badge-repeat {
+    background: #FFF7ED; color: #C2410C;
+    border: 1px solid #FED7AA;
+  }
+  .badge-dot-inner { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.7); }
+
+  .qcard-topic {
+    font-size: 15px; font-weight: 600;
+    color: #1C1410; line-height: 1.4;
+    padding-right: 6px;
+  }
+
+  .expand-btn {
+    flex-shrink: 0; width: 36px; height: 36px;
+    border-radius: 14px; border: 1px solid #FED7AA;
+    background: #FFF7ED;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s ease, background 0.2s;
+    margin-top: 2px;
+  }
+  .expand-btn svg { transition: transform 0.3s ease; }
+  .qcard.expanded .expand-btn svg { transform: rotate(180deg); }
+
+  /* Year pills preview */
+  .years-preview { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .year-pill {
+    font-size: 11px; font-weight: 600;
+    padding: 4px 11px; border-radius: 999px;
+    background: #fff; border: 1px solid #FED7AA;
+    color: #C2410C; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .year-more {
+    font-size: 11px; font-weight: 600;
+    padding: 4px 11px; border-radius: 999px;
+    background: #FFF7ED; border: 1px solid #FED7AA;
+    color: #FB923C;
+  }
+
+  /* Expanded section */
+  .expanded-section {
+    display: none; overflow: hidden;
+  }
+  .expanded-section.open { display: block; }
+  .expanded-inner {
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid #FDE8D0;
+    animation: expandIn 0.3s ease both;
+  }
+  .exp-label {
+    display: flex; align-items: center; gap: 7px;
+    margin-bottom: 10px;
+  }
+  .exp-label span {
+    font-size: 11px; font-weight: 700; color: #9CA3AF;
+    text-transform: uppercase; letter-spacing: 0.14em;
+  }
+  .years-all { display: flex; flex-wrap: wrap; gap: 6px; }
+  .year-pill-exp {
+    font-size: 12px; font-weight: 700;
+    padding: 6px 13px; border-radius: 12px;
+    background: linear-gradient(135deg, #FFF7ED, #FFFBEB);
+    border: 1px solid #FED7AA; color: #C2410C;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .insight-bar {
+    margin-top: 12px; padding: 10px 14px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #FFF7ED, #FFFBEB);
+    border: 1px solid #FDE8D0;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .insight-bar span { font-size: 12px; color: #57534E; font-weight: 500; }
+  .insight-bar strong { color: #EA580C; }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center; padding: 60px 20px;
+    color: #6B7280;
+  }
+  .empty-state div { font-size: 40px; margin-bottom: 12px; }
+  .empty-state p { font-size: 14px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes expandIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* Stagger cards */
+  .qcard:nth-child(1)  { animation-delay: 0.02s; }
+  .qcard:nth-child(2)  { animation-delay: 0.05s; }
+  .qcard:nth-child(3)  { animation-delay: 0.08s; }
+  .qcard:nth-child(4)  { animation-delay: 0.11s; }
+  .qcard:nth-child(5)  { animation-delay: 0.14s; }
+  .qcard:nth-child(6)  { animation-delay: 0.17s; }
+  .qcard:nth-child(7)  { animation-delay: 0.20s; }
+  .qcard:nth-child(8)  { animation-delay: 0.23s; }
+  .qcard:nth-child(9)  { animation-delay: 0.26s; }
+  .qcard:nth-child(10) { animation-delay: 0.29s; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
+</style>
+</head>
+<body>
+
+<div class="bg-glows">
+  <span class="glow-1"></span>
+  <span class="glow-2"></span>
+  <span class="glow-3"></span>
+</div>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="badge-pill">
+      <span class="badge-dot"></span>
+      <span class="badge-text">BHMS Exam Prep</span>
+    </div>
+    <h1>Community Medicine</h1>
+    <h2>Repeated Questions Bank</h2>
+    <p>Curated from past exam papers — sorted by frequency to maximise your score.</p>
+
+    <div class="stats-row">
+      <div class="stat-pill">
+        <svg width="13" height="13" fill="none" stroke="#FB923C" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span><strong id="stat-topics">0</strong> topics</span>
+      </div>
+      <div class="stat-pill">
+        <svg width="13" height="13" fill="none" stroke="#8B5CF6" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span><strong id="stat-repeats">0</strong> total appearances</span>
+      </div>
+      <div class="stat-pill">
+        <svg width="13" height="13" fill="none" stroke="#22D3EE" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>2009–2023 papers</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-section">
+    <p class="tabs-label">Select Question Type</p>
+    <div class="tabs">
+      <button class="tab-btn tab-15 active" onclick="setTab('15')">
+        <div class="tab-icon">🏆</div>
+        <span class="tab-title">15 Marks</span>
+        <span class="tab-count" id="count-15">— topics</span>
+      </button>
+      <button class="tab-btn tab-5" onclick="setTab('5')">
+        <div class="tab-icon">⭐</div>
+        <span class="tab-title">5 Marks</span>
+        <span class="tab-count" id="count-5">— topics</span>
+      </button>
+      <button class="tab-btn tab-2" onclick="setTab('2')">
+        <div class="tab-icon">📖</div>
+        <span class="tab-title">2 Marks</span>
+        <span class="tab-count" id="count-2">— topics</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="search-wrap">
+      <svg class="search-icon" width="16" height="16" fill="none" stroke="#9CA3AF" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search topics…" oninput="renderCards()" />
+    </div>
+    <div class="filters" id="filters"></div>
+  </div>
+
+  <!-- RESULTS LABEL -->
+  <p class="results-label" id="resultsLabel"></p>
+
+  <!-- CARDS -->
+  <div class="cards-list" id="cardsList"></div>
+
+</div>
+
+<script>
+// ── DATA ──
+const DATA = {
+  "15": [
+    { topic: "Epidemiology – Definition, Principles, Uses & Scope", repeats: 9, priority: "High", years: ["2009","2010","2012","2013","2015","2017","2018","2020","2022"] },
+    { topic: "Nutrition – Deficiency Diseases, Assessment & Prevention", repeats: 8, priority: "High", years: ["2009","2011","2013","2014","2016","2018","2020","2022"] },
+    { topic: "Primary Health Care – Concept, Principles & Levels", repeats: 8, priority: "High", years: ["2010","2012","2013","2015","2016","2018","2021","2023"] },
+    { topic: "National Health Programmes – TB, Malaria, AIDS, Leprosy", repeats: 7, priority: "High", years: ["2010","2012","2014","2016","2017","2019","2022"] },
+    { topic: "Communicable Diseases – Chain of Infection & Control", repeats: 7, priority: "High", years: ["2009","2011","2013","2015","2017","2020","2022"] },
+    { topic: "Environmental Health – Water, Air & Sanitation", repeats: 6, priority: "High", years: ["2010","2012","2015","2017","2019","2021"] },
+    { topic: "Maternal & Child Health – MCH Services & Programmes", repeats: 6, priority: "High", years: ["2011","2013","2016","2018","2020","2022"] },
+    { topic: "Biostatistics – Types, Uses & Application in Medicine", repeats: 5, priority: "Medium", years: ["2010","2014","2016","2019","2022"] },
+    { topic: "Health Education – Methods, Principles & Mass Communication", repeats: 5, priority: "Medium", years: ["2011","2013","2017","2020","2023"] },
+    { topic: "Occupational Health – Hazards, Diseases & Prevention", repeats: 4, priority: "Medium", years: ["2012","2015","2018","2021"] },
+    { topic: "Family Planning – Methods, Programmes & Demography", repeats: 4, priority: "Medium", years: ["2013","2016","2019","2022"] },
+    { topic: "Hospital Administration & Health Management", repeats: 3, priority: "Medium", years: ["2014","2018","2021"] },
+    { topic: "International Health – WHO, UNICEF & Global Agencies", repeats: 3, priority: "Medium", years: ["2015","2019","2022"] },
+    { topic: "Homoeopathy in National Health System & AYUSH Policy", repeats: 2, priority: "Low", years: ["2019","2022"] },
+    { topic: "Community Diagnosis & Social Surveys", repeats: 2, priority: "Low", years: ["2018","2021"] },
+    { topic: "Urbanisation & Rural Health Problems", repeats: 1, priority: "Low", years: ["2020"] },
+  ],
+  "5": [
+    { topic: "Modes of Transmission of Communicable Diseases", repeats: 11, priority: "High", years: ["2009","2010","2011","2012","2013","2014","2015","2016","2017","2019","2022"] },
+    { topic: "Immunisation Schedule – National Immunisation Programme", repeats: 10, priority: "High", years: ["2009","2010","2011","2013","2014","2016","2017","2018","2020","2022"] },
+    { topic: "Vital Statistics – Birth Rate, Death Rate & Indices", repeats: 9, priority: "High", years: ["2009","2011","2012","2014","2015","2017","2019","2020","2022"] },
+    { topic: "Malnutrition – Types, Causes & Management", repeats: 9, priority: "High", years: ["2010","2011","2013","2014","2016","2017","2019","2021","2023"] },
+    { topic: "Safe Drinking Water – Purification & Standards", repeats: 8, priority: "High", years: ["2009","2010","2012","2014","2016","2018","2020","2022"] },
+    { topic: "Disinfection & Sterilisation – Methods & Applications", repeats: 7, priority: "High", years: ["2010","2012","2013","2015","2017","2019","2022"] },
+    { topic: "Air Pollution – Sources, Effects & Control", repeats: 7, priority: "High", years: ["2011","2012","2014","2016","2017","2020","2022"] },
+    { topic: "Refuse & Sewage Disposal Methods", repeats: 7, priority: "High", years: ["2009","2011","2013","2015","2016","2019","2021"] },
+    { topic: "Epidemiology of Tuberculosis & DOTS Programme", repeats: 6, priority: "High", years: ["2010","2012","2014","2016","2018","2022"] },
+    { topic: "Antenatal Care & Safe Motherhood", repeats: 6, priority: "High", years: ["2011","2013","2015","2017","2020","2022"] },
+    { topic: "School Health – Programme & Services", repeats: 6, priority: "High", years: ["2009","2012","2015","2017","2019","2021"] },
+    { topic: "Epidemiology of Malaria – Life Cycle & Control", repeats: 5, priority: "Medium", years: ["2010","2013","2016","2019","2022"] },
+    { topic: "Epidemiology of HIV/AIDS – Prevention & NACP", repeats: 5, priority: "Medium", years: ["2011","2014","2017","2020","2023"] },
+    { topic: "Epidemic Investigation – Steps & Outbreak Control", repeats: 5, priority: "Medium", years: ["2010","2013","2016","2018","2021"] },
+    { topic: "Fluorosis – Causes, Prevention & Defluoridation", repeats: 4, priority: "Medium", years: ["2012","2015","2019","2022"] },
+    { topic: "Occupational Diseases – Pneumoconiosis, Silicosis", repeats: 4, priority: "Medium", years: ["2013","2016","2018","2021"] },
+    { topic: "Case Finding & Contact Tracing in Leprosy / TB", repeats: 4, priority: "Medium", years: ["2011","2015","2018","2021"] },
+    { topic: "Social Security Schemes – ESI, Mediclaim, Ayushman", repeats: 3, priority: "Medium", years: ["2015","2018","2022"] },
+    { topic: "Concept of Disease – Natural History & Prevention Levels", repeats: 3, priority: "Medium", years: ["2014","2018","2021"] },
+    { topic: "Food Adulteration – Detection & Legal Provisions", repeats: 3, priority: "Medium", years: ["2015","2019","2022"] },
+    { topic: "Housing & Health – Standards & Ventilation", repeats: 3, priority: "Medium", years: ["2013","2017","2020"] },
+    { topic: "Geriatric Health – Problems & Care of Elderly", repeats: 2, priority: "Low", years: ["2018","2021"] },
+    { topic: "Epidemiology of Filariasis & Control", repeats: 2, priority: "Low", years: ["2016","2020"] },
+    { topic: "Population Explosion – Causes & Control", repeats: 2, priority: "Low", years: ["2017","2021"] },
+    { topic: "Community Mental Health Services", repeats: 2, priority: "Low", years: ["2019","2022"] },
+    { topic: "Accidents & Injuries – Prevention & First Aid", repeats: 1, priority: "Low", years: ["2021"] },
+  ],
+  "2": [
+    { topic: "Define Epidemiology", repeats: 9, priority: "High", years: ["2009","2010","2011","2012","2013","2015","2017","2019","2022"] },
+    { topic: "Incubation Period", repeats: 8, priority: "High", years: ["2009","2010","2012","2013","2015","2016","2019","2022"] },
+    { topic: "Herd Immunity", repeats: 8, priority: "High", years: ["2010","2011","2012","2014","2016","2018","2020","2022"] },
+    { topic: "Infant Mortality Rate", repeats: 8, priority: "High", years: ["2009","2011","2013","2015","2017","2019","2021","2023"] },
+    { topic: "Zoonoses – Definition & Examples", repeats: 7, priority: "High", years: ["2009","2010","2013","2015","2016","2019","2022"] },
+    { topic: "Chlorination of Water – Types & Standards", repeats: 7, priority: "High", years: ["2010","2011","2013","2015","2017","2019","2022"] },
+    { topic: "Maternal Mortality Rate", repeats: 7, priority: "High", years: ["2009","2012","2014","2016","2018","2020","2022"] },
+    { topic: "Vaccine – Types & Cold Chain", repeats: 6, priority: "High", years: ["2010","2012","2014","2016","2019","2022"] },
+    { topic: "Seropositivity & Window Period (HIV)", repeats: 6, priority: "High", years: ["2011","2013","2015","2017","2020","2022"] },
+    { topic: "Demography – Definition & Uses", repeats: 6, priority: "High", years: ["2009","2012","2015","2017","2019","2022"] },
+    { topic: "Prevalence & Incidence Rates", repeats: 5, priority: "Medium", years: ["2011","2014","2016","2019","2022"] },
+    { topic: "Morbidity & Mortality – Indices", repeats: 5, priority: "Medium", years: ["2010","2013","2016","2018","2021"] },
+    { topic: "Primary, Secondary, Tertiary Prevention", repeats: 5, priority: "Medium", years: ["2012","2014","2017","2020","2022"] },
+    { topic: "BCG Vaccine & Tuberculin Test", repeats: 5, priority: "Medium", years: ["2011","2013","2016","2018","2021"] },
+    { topic: "Life Expectancy at Birth", repeats: 4, priority: "Medium", years: ["2013","2016","2019","2022"] },
+    { topic: "PHC – Components & Functions", repeats: 4, priority: "Medium", years: ["2012","2015","2018","2021"] },
+    { topic: "Disinfectants vs Antiseptics", repeats: 4, priority: "Medium", years: ["2011","2014","2017","2020"] },
+    { topic: "Random Sampling Methods", repeats: 4, priority: "Medium", years: ["2013","2016","2019","2022"] },
+    { topic: "Carrier – Types & Significance", repeats: 3, priority: "Medium", years: ["2015","2018","2021"] },
+    { topic: "Endemicity, Epidemicity & Pandemicity", repeats: 3, priority: "Medium", years: ["2014","2017","2020"] },
+    { topic: "Oral Rehydration Therapy (ORT)", repeats: 3, priority: "Medium", years: ["2013","2017","2020"] },
+    { topic: "Anopheles Mosquito – Breeding & Control", repeats: 3, priority: "Medium", years: ["2015","2018","2022"] },
+    { topic: "Notifiable Diseases – List & Importance", repeats: 3, priority: "Medium", years: ["2016","2019","2022"] },
+    { topic: "Balanced Diet – Components & Recommended Intake", repeats: 3, priority: "Medium", years: ["2014","2017","2021"] },
+    { topic: "Surveillance of Communicable Diseases", repeats: 2, priority: "Low", years: ["2018","2021"] },
+    { topic: "Refuse – Types & Disposal", repeats: 2, priority: "Low", years: ["2017","2020"] },
+    { topic: "Food Poisoning – Causes & Management", repeats: 2, priority: "Low", years: ["2019","2022"] },
+    { topic: "Census – Definition & Importance", repeats: 2, priority: "Low", years: ["2018","2022"] },
+    { topic: "Pasteurisation of Milk", repeats: 2, priority: "Low", years: ["2017","2021"] },
+    { topic: "Fluoride in Drinking Water – Safe Limits", repeats: 1, priority: "Low", years: ["2021"] },
+  ]
+};
+
+const FILTERS = ["All", "6+", "4–5", "3×", "1–2"];
+
+let activeTab = "15";
+let activeFilter = "All";
+
+// ── INIT ──
+function init() {
+  // Set counts
+  document.getElementById('count-15').textContent = DATA['15'].length + ' topics';
+  document.getElementById('count-5').textContent  = DATA['5'].length  + ' topics';
+  document.getElementById('count-2').textContent  = DATA['2'].length  + ' topics';
+
+  // Stats
+  const allTopics = Object.values(DATA).flat();
+  animCount('stat-topics', allTopics.length);
+  animCount('stat-repeats', allTopics.reduce((s,t) => s + t.repeats, 0));
+
+  // Render filters
+  renderFilters();
+  renderCards();
+}
+
+function animCount(id, target) {
+  const el = document.getElementById(id);
+  let val = 0;
+  const step = Math.ceil(target / 40);
+  const t = setInterval(() => {
+    val = Math.min(val + step, target);
+    el.textContent = val;
+    if (val >= target) clearInterval(t);
+  }, 25);
+}
+
+// ── TABS ──
+function setTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.tab-' + tab).classList.add('active');
+  activeFilter = 'All';
+  renderFilters();
+  renderCards();
+}
+
+// ── FILTERS ──
+function renderFilters() {
+  const container = document.getElementById('filters');
+  container.innerHTML = '';
+  FILTERS.forEach(f => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn' + (f === activeFilter ? ' active' : '');
+    btn.textContent = f;
+    btn.onclick = () => { activeFilter = f; renderFilters(); renderCards(); };
+    container.appendChild(btn);
+  });
+}
+
+function matchFilter(repeats, filter) {
+  if (filter === 'All') return true;
+  if (filter === '6+')  return repeats >= 6;
+  if (filter === '4–5') return repeats >= 4 && repeats <= 5;
+  if (filter === '3×')  return repeats === 3;
+  if (filter === '1–2') return repeats <= 2;
+  return true;
+}
+
+// ── CARDS ──
+function renderCards() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const items = DATA[activeTab].filter(item => {
+    return item.topic.toLowerCase().includes(search) && matchFilter(item.repeats, activeFilter);
+  });
+
+  const list = document.getElementById('cardsList');
+  list.innerHTML = '';
+
+  const label = document.getElementById('resultsLabel');
+  const total = items.reduce((s,t) => s + t.repeats, 0);
+  label.innerHTML = `Showing <strong>${items.length}</strong> topics · <strong>${total}</strong> total exam appearances`;
+
+  if (items.length === 0) {
+    list.innerHTML = `<div class="empty-state"><div>🔍</div><p>No topics match your search. Try different keywords.</p></div>`;
+    return;
+  }
+
+  items.forEach((item, i) => {
+    list.appendChild(buildCard(item, i));
+  });
+}
+
+function buildCard(item, index) {
+  const div = document.createElement('div');
+  div.className = 'qcard';
+  div.style.animationDelay = (index * 0.04) + 's';
+
+  const accentClass = { High: 'accent-high', Medium: 'accent-medium', Low: 'accent-low' }[item.priority];
+  const badgeClass  = { High: 'badge-high',  Medium: 'badge-medium',  Low: 'badge-low'  }[item.priority];
+  const insightText = item.priority === 'High' ? 'Must prepare!' : item.priority === 'Medium' ? 'Important topic.' : 'Review once.';
+
+  // Year pills (preview: max 4)
+  const previewYears = item.years.slice(0, 4).map(y =>
+    `<span class="year-pill">${y}</span>`
+  ).join('');
+  const moreHtml = item.years.length > 4
+    ? `<span class="year-more">+${item.years.length - 4} more</span>`
+    : '';
+
+  // All years (expanded)
+  const allYears = item.years.map(y =>
+    `<span class="year-pill-exp">${y}</span>`
+  ).join('');
+
+  div.innerHTML = `
+    <div class="qcard-accent ${accentClass}"></div>
+    <div class="qcard-body">
+      <div class="qcard-header">
+        <div class="qcard-left">
+          <div class="badges">
+            <span class="badge ${badgeClass}">
+              <span class="badge-dot-inner"></span>
+              ${item.priority}
+            </span>
+            <span class="badge badge-repeat">
+              <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              ${item.repeats}× repeated
+            </span>
+          </div>
+          <p class="qcard-topic">${item.topic}</p>
+        </div>
+        <div class="expand-btn">
+          <svg width="15" height="15" fill="none" stroke="#FB923C" stroke-width="2.5" viewBox="0 0 24 24">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="years-preview">
+        ${previewYears}${moreHtml}
+      </div>
+
+      <div class="expanded-section">
+        <div class="expanded-inner">
+          <div class="exp-label">
+            <svg width="13" height="13" fill="none" stroke="#FB923C" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>All Appeared Years</span>
+          </div>
+          <div class="years-all">${allYears}</div>
+          <div class="insight-bar">
+            <svg width="15" height="15" fill="none" stroke="#FB923C" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <span>Appeared in <strong>${item.repeats} exam papers</strong> — ${insightText}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  div.addEventListener('click', () => {
+    const exp = div.querySelector('.expanded-section');
+    const isOpen = exp.classList.contains('open');
+    exp.classList.toggle('open', !isOpen);
+    div.classList.toggle('expanded', !isOpen);
+    // Toggle years preview visibility
+    div.querySelector('.years-preview').style.display = isOpen ? 'flex' : 'none';
+  });
+
+  return div;
+}
+
+init();
+<\/script>
+</body>
+</html>
+</script>
+<script type="text/plain" id="p2"><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BHMS Materia Medica – Question Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #0d0b18;
+  --bg2:        #130f24;
+  --orange:     #f97316;
+  --orange-lt:  #fb923c;
+  --orange-dim: rgba(249,115,22,.12);
+  --orange-glow:rgba(249,115,22,.22);
+  --violet:     #7c3aed;
+  --violet-lt:  #a78bfa;
+  --violet-dim: rgba(124,58,237,.15);
+  --gold:       #d97706;
+  --green:      #059669;
+  --cream:      #fff8f2;
+  --card:       #fffaf6;
+  --card2:      #fff4ea;
+  --text-d:     #1a1207;
+  --text-m:     #6b5b45;
+  --text-lt:    #a89880;
+  --white:      #ffffff;
+  --border:     rgba(249,115,22,.18);
+  --border-lt:  rgba(249,115,22,.10);
+  --shadow-card: 0 4px 24px rgba(249,115,22,.10), 0 1px 4px rgba(0,0,0,.08);
+  --shadow-hover:0 12px 40px rgba(249,115,22,.20), 0 4px 12px rgba(0,0,0,.12);
+  --r-card:     22px;
+  --r-pill:     999px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── ATMOSPHERIC BG ── */
+.bg-glow {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  overflow: hidden;
+}
+.bg-glow::before {
+  content: '';
+  position: absolute;
+  width: 900px; height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,58,237,.18) 0%, transparent 65%);
+  top: -300px; left: -200px;
+  animation: driftA 18s ease-in-out infinite alternate;
+}
+.bg-glow::after {
+  content: '';
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249,115,22,.13) 0%, transparent 60%);
+  bottom: -200px; right: -150px;
+  animation: driftB 22s ease-in-out infinite alternate;
+}
+.bg-glow-mid {
+  position: fixed;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,58,237,.07) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none; z-index: 0;
+}
+@keyframes driftA { from{ transform:translateY(0) scale(1); } to{ transform:translateY(60px) scale(1.1); } }
+@keyframes driftB { from{ transform:translateY(0) scale(1); } to{ transform:translateY(-50px) scale(1.08); } }
+
+/* ── LAYOUT ── */
+.wrap { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 0 18px 80px; }
+
+/* ── HEADER ── */
+.header {
+  text-align: center;
+  padding: 52px 0 36px;
+  animation: slideDown .8s cubic-bezier(.2,.8,.4,1) both;
+}
+
+.university-tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(124,58,237,.18);
+  border: 1px solid rgba(124,58,237,.35);
+  border-radius: var(--r-pill);
+  padding: 6px 18px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--violet-lt);
+  margin-bottom: 22px;
+}
+.university-tag .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--violet-lt);
+  animation: pulseV 2.4s infinite;
+}
+
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 6.5vw, 48px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.header h1 em {
+  font-style: normal;
+  background: linear-gradient(120deg, #fb923c, #f97316, #d97706);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.header-sub {
+  font-size: 13px; color: rgba(255,255,255,.45); margin: 10px auto 28px;
+  max-width: 460px; line-height: 1.7; font-weight: 400;
+}
+
+/* ── STATS ROW ── */
+.stat-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.stat-chip {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 16px;
+  padding: 12px 22px; text-align: center;
+  backdrop-filter: blur(16px);
+  transition: transform .25s, border-color .25s;
+}
+.stat-chip:hover { transform: translateY(-2px); border-color: var(--border); }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 700;
+  background: linear-gradient(135deg, #fb923c, #f97316);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  line-height: 1;
+}
+.stat-lbl { font-size: 10.5px; color: rgba(255,255,255,.4); margin-top: 4px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+
+/* ── MARK TABS ── */
+.mark-tabs {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 12px;
+  margin: 30px 0 22px;
+  animation: slideUp .7s .15s cubic-bezier(.2,.8,.4,1) both;
+}
+
+.mark-tab {
+  position: relative; overflow: hidden;
+  background: rgba(255,255,255,.05);
+  border: 1.5px solid rgba(255,255,255,.1);
+  border-radius: 20px;
+  padding: 18px 14px;
+  text-align: center; cursor: pointer;
+  transition: all .35s cubic-bezier(.2,.8,.4,1);
+  backdrop-filter: blur(16px);
+}
+.mark-tab:hover { transform: translateY(-3px) scale(1.02); }
+.mark-tab:active { transform: scale(.97); }
+
+.mark-tab.active {
+  background: var(--card);
+  border-color: var(--orange);
+  box-shadow: var(--shadow-hover), 0 0 0 1px var(--orange-dim) inset;
+}
+.mark-tab.active .tab-icon { filter: none; }
+.mark-tab.active .tab-mark { color: var(--orange); }
+.mark-tab.active .tab-count { color: var(--text-m); }
+
+.tab-icon { font-size: 24px; margin-bottom: 8px; display: block; filter: grayscale(.5) opacity(.7); transition: filter .3s; }
+.tab-mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700;
+  color: rgba(255,255,255,.55);
+  transition: color .3s;
+  display: block;
+}
+.tab-count { font-size: 11px; color: rgba(255,255,255,.3); margin-top: 3px; display: block; transition: color .3s; }
+
+/* ── STICKY CONTROLS ── */
+.controls {
+  position: sticky; top: 0; z-index: 100;
+  padding: 14px 0 10px;
+  background: linear-gradient(to bottom, var(--bg) 80%, transparent);
+  backdrop-filter: blur(24px);
+  margin: 0 -18px;
+  padding-left: 18px; padding-right: 18px;
+  animation: slideUp .6s .25s cubic-bezier(.2,.8,.4,1) both;
+}
+
+/* SEARCH */
+.search-wrap {
+  position: relative; margin-bottom: 12px;
+}
+.search-wrap svg {
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  width: 17px; height: 17px; color: var(--orange-lt); opacity: .8;
+}
+.search-wrap input {
+  width: 100%;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 13px 18px 13px 46px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; font-weight: 500;
+  color: var(--text-d);
+  outline: none;
+  box-shadow: var(--shadow-card);
+  transition: border-color .25s, box-shadow .25s;
+}
+.search-wrap input::placeholder { color: var(--text-lt); }
+.search-wrap input:focus {
+  border-color: var(--orange);
+  box-shadow: var(--shadow-hover), 0 0 0 4px var(--orange-dim);
+}
+
+/* FREQ FILTERS */
+.freq-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.freq-btn {
+  padding: 7px 16px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.5);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: all .25s;
+  white-space: nowrap;
+}
+.freq-btn:hover { background: rgba(249,115,22,.12); border-color: rgba(249,115,22,.4); color: var(--orange-lt); }
+.freq-btn.active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(249,115,22,.35);
+}
+
+/* ── STATS BAR ── */
+.stats-bar {
+  display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+  padding: 10px 16px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  margin-bottom: 18px;
+  font-size: 12px; color: rgba(255,255,255,.4); font-weight: 500;
+  animation: slideUp .5s .35s cubic-bezier(.2,.8,.4,1) both;
+}
+.stats-bar strong { color: var(--orange-lt); font-weight: 700; }
+.stats-dot { color: rgba(255,255,255,.2); }
+
+/* ── SECTION DIVIDER ── */
+.section-divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 20px 0 14px;
+}
+.section-divider span {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+  color: rgba(255,255,255,.3); white-space: nowrap;
+}
+.section-divider::before,
+.section-divider::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,.1), transparent);
+}
+
+/* ── QUESTION CARDS ── */
+.q-list { display: flex; flex-direction: column; gap: 12px; }
+
+.q-card {
+  background: var(--card);
+  border: 1.5px solid var(--border-lt);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  transition: transform .3s cubic-bezier(.2,.8,.4,1), box-shadow .3s, border-color .3s;
+  box-shadow: var(--shadow-card);
+  animation: cardIn .5s cubic-bezier(.2,.8,.4,1) both;
+}
+.q-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--border); }
+
+/* priority left accent */
+.q-card.high   { border-left: 3.5px solid var(--orange); }
+.q-card.medium { border-left: 3.5px solid var(--gold); }
+.q-card.low    { border-left: 3.5px solid var(--green); }
+
+/* ── CARD HEADER ── */
+.q-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 18px; cursor: pointer;
+  user-select: none;
+}
+.q-header:active { opacity: .9; }
+
+/* REPEAT BADGE */
+.repeat-badge {
+  min-width: 52px; height: 52px; border-radius: 15px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: transform .25s;
+}
+.q-header:hover .repeat-badge { transform: scale(1.06); }
+
+.high   .repeat-badge { background: linear-gradient(135deg, rgba(249,115,22,.15), rgba(251,146,60,.08)); border: 1.5px solid rgba(249,115,22,.3); }
+.medium .repeat-badge { background: linear-gradient(135deg, rgba(217,119,6,.15), rgba(245,158,11,.08)); border: 1.5px solid rgba(217,119,6,.3); }
+.low    .repeat-badge { background: linear-gradient(135deg, rgba(5,150,105,.14), rgba(16,185,129,.08)); border: 1.5px solid rgba(5,150,105,.3); }
+
+.rnum {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; line-height: 1;
+}
+.high   .rnum { color: var(--orange); }
+.medium .rnum { color: var(--gold); }
+.low    .rnum { color: var(--green); }
+
+.rtxt { font-size: 8px; font-weight: 700; letter-spacing: .07em; color: var(--text-lt); text-transform: uppercase; margin-top: 1px; }
+
+/* CARD META */
+.q-meta { flex: 1; min-width: 0; }
+.q-topic {
+  font-size: 14.5px; font-weight: 600; color: var(--text-d);
+  line-height: 1.4; margin-bottom: 7px;
+}
+
+.badge-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+.pri-pill {
+  font-size: 9.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: var(--r-pill);
+}
+.high   .pri-pill { background: rgba(249,115,22,.12); color: var(--orange); border: 1px solid rgba(249,115,22,.25); }
+.medium .pri-pill { background: rgba(217,119,6,.12);  color: var(--gold);   border: 1px solid rgba(217,119,6,.25); }
+.low    .pri-pill { background: rgba(5,150,105,.12);  color: var(--green);  border: 1px solid rgba(5,150,105,.25); }
+
+.paper-pill {
+  font-size: 9.5px; color: var(--text-lt); font-weight: 600;
+  background: rgba(107,91,69,.08);
+  border: 1px solid rgba(107,91,69,.15);
+  padding: 3px 9px; border-radius: var(--r-pill);
+}
+
+/* CHEVRON */
+.chevron {
+  width: 32px; height: 32px; border-radius: 10px;
+  background: rgba(107,91,69,.08);
+  border: 1px solid rgba(107,91,69,.15);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: transform .35s cubic-bezier(.2,.8,.4,1), background .25s, border-color .25s;
+  color: var(--text-lt);
+}
+.q-card.open .chevron {
+  transform: rotate(180deg);
+  background: var(--orange-dim);
+  border-color: rgba(249,115,22,.35);
+  color: var(--orange);
+}
+
+/* ── CARD BODY ── */
+.q-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height .45s cubic-bezier(.4,0,.2,1);
+}
+.q-card.open .q-body { max-height: 650px; }
+
+.q-body-inner {
+  padding: 0 18px 18px;
+  border-top: 1px solid rgba(249,115,22,.1);
+  margin-top: -1px;
+}
+
+.years-label {
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em;
+  color: var(--text-lt); margin: 14px 0 9px;
+}
+.years-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.year-tag {
+  font-size: 11px; font-weight: 600;
+  padding: 5px 12px; border-radius: 10px;
+  background: var(--card2);
+  border: 1px solid rgba(249,115,22,.18);
+  color: var(--text-m);
+  transition: all .2s;
+  cursor: default;
+}
+.year-tag:hover {
+  background: rgba(249,115,22,.1);
+  border-color: rgba(249,115,22,.45);
+  color: var(--orange);
+  transform: translateY(-1px);
+}
+
+.paper-info {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  padding-top: 12px; border-top: 1px solid rgba(107,91,69,.1);
+  font-size: 11px; color: var(--text-lt); font-weight: 500;
+}
+.paper-info strong { color: var(--text-m); font-weight: 700; }
+.pi-tag {
+  background: rgba(124,58,237,.08);
+  border: 1px solid rgba(124,58,237,.2);
+  border-radius: 8px; padding: 3px 9px;
+  font-size: 10.5px; font-weight: 700; color: var(--violet-lt);
+}
+
+/* ── EMPTY STATE ── */
+.empty { text-align: center; padding: 70px 20px; }
+.empty-icon { font-size: 52px; margin-bottom: 16px; display: block; opacity: .35; }
+.empty h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: rgba(255,255,255,.3); margin-bottom: 8px; }
+.empty p  { font-size: 13px; color: rgba(255,255,255,.2); }
+
+/* ── FOOTER ── */
+.footer { text-align: center; padding: 32px 0 12px; font-size: 11.5px; color: rgba(255,255,255,.22); letter-spacing: .03em; }
+
+/* ── ANIMATIONS ── */
+@keyframes slideDown { from{ opacity:0; transform:translateY(-20px); } to{ opacity:1; transform:none; } }
+@keyframes slideUp   { from{ opacity:0; transform:translateY(18px);  } to{ opacity:1; transform:none; } }
+@keyframes pulseV    { 0%,100%{ box-shadow:0 0 0 0 rgba(167,139,250,.6); } 60%{ box-shadow:0 0 0 5px rgba(167,139,250,0); } }
+@keyframes cardIn    { from{ opacity:0; transform:translateY(14px) scale(.99); } to{ opacity:1; transform:none; } }
+
+.q-card:nth-child(1)  { animation-delay:.04s; }
+.q-card:nth-child(2)  { animation-delay:.07s; }
+.q-card:nth-child(3)  { animation-delay:.10s; }
+.q-card:nth-child(4)  { animation-delay:.13s; }
+.q-card:nth-child(5)  { animation-delay:.16s; }
+.q-card:nth-child(6)  { animation-delay:.19s; }
+.q-card:nth-child(n+7){ animation-delay:.22s; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(249,115,22,.3); border-radius: 99px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .mark-tabs { grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .mark-tab { padding: 14px 10px; }
+  .tab-mark { font-size: 15px; }
+  .q-topic { font-size: 13.5px; }
+  .repeat-badge { min-width: 46px; height: 46px; }
+  .rnum { font-size: 18px; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div class="bg-glow-mid"></div>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="university-tag">
+      <span class="dot"></span>
+      Tamil Nadu Dr. MGR Medical University
+    </div>
+    <h1>BHMS <em>Materia Medica</em><br>Question Bank</h1>
+    <p class="header-sub">Cross-verified from Papers 1519 · 1520 · 1250 · 1251 across all available exam sessions</p>
+    <div class="stat-row">
+      <div class="stat-chip">
+        <div class="stat-num" id="total-topics">0</div>
+        <div class="stat-lbl">Topics</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-num" id="total-appearances">0</div>
+        <div class="stat-lbl">Appearances</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-num" id="highest-repeat">0</div>
+        <div class="stat-lbl">Most Repeated</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MARK TABS -->
+  <div class="mark-tabs">
+    <div class="mark-tab active" id="tab-15" onclick="switchTab(15)">
+      <span class="tab-icon">📝</span>
+      <span class="tab-mark">15 Marks</span>
+      <span class="tab-count" id="count-15">— topics</span>
+    </div>
+    <div class="mark-tab" id="tab-5" onclick="switchTab(5)">
+      <span class="tab-icon">✏️</span>
+      <span class="tab-mark">5 Marks</span>
+      <span class="tab-count" id="count-5">— topics</span>
+    </div>
+    <div class="mark-tab" id="tab-2" onclick="switchTab(2)">
+      <span class="tab-icon">🔖</span>
+      <span class="tab-mark">2 Marks</span>
+      <span class="tab-count" id="count-2">— topics</span>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="search-input" placeholder="Search topics, drugs, families…" oninput="applyFilters()" autocomplete="off" />
+    </div>
+    <div class="freq-row" id="freq-row">
+      <button class="freq-btn active" data-freq="all"  onclick="setFreq('all')">All</button>
+      <button class="freq-btn"        data-freq="6+"   onclick="setFreq('6+')">6× +</button>
+      <button class="freq-btn"        data-freq="4-5"  onclick="setFreq('4-5')">4–5×</button>
+      <button class="freq-btn"        data-freq="3"    onclick="setFreq('3')">3×</button>
+      <button class="freq-btn"        data-freq="1-2"  onclick="setFreq('1-2')">1–2×</button>
+    </div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    Showing <strong id="sb-count">—</strong> topics
+    <span class="stats-dot">·</span>
+    Total appearances <strong id="sb-apps">—</strong>
+    <span class="stats-dot">·</span>
+    Sorted by frequency
+  </div>
+
+  <!-- QUESTION LIST -->
+  <div class="q-list" id="q-list"></div>
+
+  <footer class="footer">BHMS Question Bank · Papers cross-verified · For study purposes only</footer>
+
+</div>
+
+<script>
+// ═══════════════════════════════════
+//  DATA
+// ═══════════════════════════════════
+const DATA = {
+  15: [
+    { topic:"Medorrhinum – Drug Picture", repeats:8, papers:["1251","1250"], years:["Aug2010","Feb2013","Aug2013","Feb2014","Aug2014","Aug2016","Aug2017","Aug2019"] },
+    { topic:"Lachesis / Ophidia Group", repeats:7, papers:["1519","1250"], years:["Dec2020","Feb2022","May2022","Jun2024","Aug2010","Aug2011","Aug2018"] },
+    { topic:"Psorinum / Nosodes", repeats:7, papers:["1520","1251","1250"], years:["Feb2022","May2022","Dec2022","Feb2009","Aug2015","Sep2021","Feb2013"] },
+    { topic:"Lac Caninum / Sarcodes", repeats:6, papers:["1520","1251"], years:["Dec2020","May2022","Feb2014","Feb2017","Aug2017","Feb2020"] },
+    { topic:"Stannum Metallicum – Drug Picture", repeats:4, papers:["1251"], years:["Feb2009","Feb2015","Aug2014","Aug2017"] },
+    { topic:"Natrum Muriaticum – Drug Picture", repeats:4, papers:["1250"], years:["Aug2012","Aug2013","Feb2019","Dec2020"] },
+    { topic:"Magnesium Carb / Mag Group", repeats:4, papers:["1520","1251","1250"], years:["Sep2021","Jun2023","Aug2010","Aug2013"] },
+    { topic:"Calcarea Carbonica – Drug Picture", repeats:4, papers:["1519","1250"], years:["May2022","Feb2009","Feb2018","Aug2016"] },
+    { topic:"Lilium Tigrinum – Drug Picture", repeats:4, papers:["1520","1251"], years:["Dec2020","Sep2021","Feb2019","May2022"] },
+    { topic:"Nux Vomica – Drug Picture", repeats:4, papers:["1519","1250"], years:["Feb2022","Jan2024","Feb2015","Dec2020"] },
+    { topic:"Flouric Acid / Acid Group", repeats:3, papers:["1251"], years:["Aug2012","Aug2018","Sep2021"] },
+    { topic:"Causticum – Drug Picture", repeats:3, papers:["1520","1250"], years:["Feb2022","Jan2024","Aug2019"] },
+    { topic:"Sulphur – Drug Picture", repeats:3, papers:["1519","1250"], years:["Jun2023","Feb2010","Feb2019"] },
+    { topic:"Trio of Delirium / Solanaceae Family", repeats:3, papers:["1250","1251"], years:["Aug2009","Feb2016","Aug2015"] },
+    { topic:"Pulsatilla / Ranunculaceae Family", repeats:2, papers:["1250"], years:["Feb2015","Feb2016"] },
+    { topic:"Pyrogenum – Drug Picture", repeats:2, papers:["1251"], years:["Feb2017","Feb2018"] },
+    { topic:"Platina – Drug Picture", repeats:2, papers:["1519","1250"], years:["Dec2022","Aug2015"] },
+    { topic:"Sepia – Drug Picture", repeats:2, papers:["1519","1251"], years:["Jul2025","Aug2009"] },
+    { topic:"Graphites – Drug Picture", repeats:2, papers:["1250","1251"], years:["Feb2014","Aug2017"] },
+    { topic:"Nitric Acid – Drug Picture", repeats:2, papers:["1519"], years:["Jan2024","Feb2020"] },
+    { topic:"Acid Group + Muriatic Acid", repeats:2, papers:["1519","1251"], years:["Oct2025","Dec2020"] },
+    { topic:"Lycopodium – Drug Picture", repeats:2, papers:["1519"], years:["Sep2021","Feb2015"] },
+    { topic:"Belladonna / Solanaceae Family", repeats:2, papers:["1250"], years:["Aug2019","Aug2009"] },
+    { topic:"Glonoine – Drug Picture", repeats:2, papers:["1251"], years:["Aug2011","Aug2013"] },
+    { topic:"Scope & Limitations of Homoeopathic MM", repeats:2, papers:["1519"], years:["Dec2022","Jun2023"] },
+    { topic:"Argentum Nitricum – Drug Picture", repeats:2, papers:["1519"], years:["Jul2025","Sep2021"] },
+    { topic:"Kali Carb – Drug Picture", repeats:1, papers:["1519"], years:["Jun2024"] },
+    { topic:"Merc Sol – Drug Picture", repeats:1, papers:["1520"], years:["Jul2025"] },
+    { topic:"Baryta Carb / Baryta Group", repeats:1, papers:["1520"], years:["Jul2025"] },
+    { topic:"Bowel Nosodes – Description", repeats:1, papers:["1520"], years:["Oct2025"] },
+    { topic:"Trio of Restlessness", repeats:1, papers:["1519"], years:["Oct2025"] },
+    { topic:"Vipera – Drug Picture", repeats:1, papers:["1251"], years:["Aug2016"] },
+    { topic:"Sabina / Coniferae Group", repeats:1, papers:["1251"], years:["Feb2020"] },
+    { topic:"Capsicum / Solanaceae Family", repeats:1, papers:["1251"], years:["Aug2019"] },
+    { topic:"Helonias + Caulophyllum", repeats:1, papers:["1251"], years:["Aug2018"] },
+    { topic:"Iodum vs Thyroidinum – Compare", repeats:1, papers:["1520"], years:["Jan2024"] },
+    { topic:"Phosphorus – Drug Picture", repeats:1, papers:["1519"], years:["Oct2025"] },
+    { topic:"Conium Maculatum – Drug Picture", repeats:1, papers:["1250"], years:["Feb2014"] },
+    { topic:"Thuja Occidentalis – Drug Picture", repeats:1, papers:["1250"], years:["Feb2017"] },
+  ],
+
+  5: [
+    { topic:"Hahnemann's Miasmatic Theory – Psora", repeats:9, papers:["1519","1520","1250","1251"], years:["Dec2020","Feb2022","May2022","Aug2010","Aug2011","Feb2013","Aug2014","Aug2018","Sep2021"] },
+    { topic:"Constitution / Temperament in MM", repeats:7, papers:["1519","1250","1251"], years:["Dec2020","Feb2022","May2022","Jun2024","Aug2010","Aug2013","Feb2019"] },
+    { topic:"Sycotic Miasm – Overview", repeats:6, papers:["1519","1520","1251"], years:["Feb2022","May2022","Aug2013","Feb2016","Aug2017","Feb2020"] },
+    { topic:"Chronic Miasms – Syphilis", repeats:5, papers:["1520","1250"], years:["Dec2022","Jan2024","Aug2015","Aug2016","Aug2019"] },
+    { topic:"Modalities – Definition & Examples", repeats:5, papers:["1519","1520","1251"], years:["Feb2022","Sep2021","Aug2011","Feb2015","Aug2017"] },
+    { topic:"Drug Relationship – Antidote / Complementary", repeats:5, papers:["1519","1250"], years:["Feb2022","Jun2023","Aug2012","Feb2019","Dec2020"] },
+    { topic:"Periodicity as a Symptom", repeats:4, papers:["1519","1251"], years:["Dec2022","Jun2024","Feb2013","Aug2017"] },
+    { topic:"Mentals / Mind Symptoms in MM", repeats:4, papers:["1520","1250"], years:["Sep2021","Jan2024","Feb2018","Aug2016"] },
+    { topic:"Causation / Exciting Cause", repeats:4, papers:["1519","1250","1251"], years:["Feb2022","Aug2013","Feb2015","Aug2019"] },
+    { topic:"Alternating States", repeats:3, papers:["1251","1250"], years:["Feb2014","Aug2015","Feb2018"] },
+    { topic:"Thermal Relationship (Chilly vs Hot)", repeats:3, papers:["1519","1520"], years:["Dec2022","Sep2021","Jun2023"] },
+    { topic:"Latent Psora – Manifestation", repeats:3, papers:["1520","1251"], years:["May2022","Feb2017","Aug2017"] },
+    { topic:"Sex Symptoms in Materia Medica", repeats:2, papers:["1251"], years:["Feb2009","Aug2011"] },
+    { topic:"Keynotes of Rhus Tox", repeats:2, papers:["1250"], years:["Aug2012","Feb2015"] },
+    { topic:"Arnica Montana – Drug Picture", repeats:2, papers:["1519","1250"], years:["Jul2025","Aug2016"] },
+    { topic:"Staphysagria – Drug Picture", repeats:2, papers:["1519"], years:["Sep2021","Jan2024"] },
+    { topic:"Ignatia – Drug Picture", repeats:2, papers:["1250","1251"], years:["Aug2013","Feb2018"] },
+    { topic:"Kent's Twelve Observations", repeats:2, papers:["1519"], years:["Dec2022","Jun2024"] },
+    { topic:"Sensorium Symptoms", repeats:1, papers:["1251"], years:["Aug2013"] },
+    { topic:"Gelsemium – Short Drug Picture", repeats:1, papers:["1519"], years:["Jun2024"] },
+    { topic:"Apis Mellifica – Drug Picture", repeats:1, papers:["1520"], years:["Oct2025"] },
+    { topic:"Drosera Rotundifolia", repeats:1, papers:["1520"], years:["Jul2025"] },
+    { topic:"Anacardium Orientale", repeats:1, papers:["1519"], years:["Oct2025"] },
+    { topic:"Rumex Crispus vs Drosera – Diff.", repeats:1, papers:["1520"], years:["Jan2024"] },
+    { topic:"Worm Remedies in MM", repeats:1, papers:["1251"], years:["Feb2017"] },
+  ],
+
+  2: [
+    { topic:"Drug Relationship terms – Definitions", repeats:10, papers:["1519","1520","1250","1251"], years:["Dec2020","Feb2022","May2022","Jun2024","Aug2010","Aug2011","Feb2013","Aug2014","Aug2016","Sep2021"] },
+    { topic:"Psora – One-word / Short note", repeats:8, papers:["1519","1520","1250","1251"], years:["Dec2020","Feb2022","Aug2011","Feb2013","Aug2014","Aug2017","Feb2019","Sep2021"] },
+    { topic:"Nosodes – Definition", repeats:7, papers:["1520","1251","1250"], years:["Feb2022","May2022","Feb2009","Aug2015","Sep2021","Dec2022","Feb2019"] },
+    { topic:"Sarcodes – Definition", repeats:6, papers:["1519","1520","1251"], years:["Dec2020","Feb2022","May2022","Feb2014","Aug2017","Sep2021"] },
+    { topic:"Miasm – Definition", repeats:5, papers:["1519","1250","1251"], years:["Feb2022","Aug2010","Feb2013","Aug2017","Feb2019"] },
+    { topic:"Temperament – Definition + Types", repeats:5, papers:["1519","1250"], years:["Dec2020","Feb2022","Aug2013","Feb2018","Jun2023"] },
+    { topic:"Alternating Remedy – Define", repeats:4, papers:["1251","1250"], years:["Feb2014","Aug2015","Feb2018","Aug2019"] },
+    { topic:"Complementary Remedy – Define", repeats:4, papers:["1519","1250"], years:["Feb2022","Jun2023","Aug2012","Feb2019"] },
+    { topic:"Concomitant Symptoms", repeats:3, papers:["1519","1251"], years:["Jun2023","Feb2009","Aug2017"] },
+    { topic:"Periodicity – Definition", repeats:3, papers:["1519","1251"], years:["Dec2022","Jun2024","Aug2017"] },
+    { topic:"Causation – Define", repeats:3, papers:["1519","1250","1251"], years:["Feb2022","Aug2013","Aug2019"] },
+    { topic:"Latent Psora – Definition", repeats:2, papers:["1520","1251"], years:["May2022","Feb2017"] },
+    { topic:"Constitution – Define", repeats:2, papers:["1519","1251"], years:["Jun2024","Aug2010"] },
+    { topic:"Isopathy vs Homoeopathy", repeats:2, papers:["1520"], years:["Jan2024","Jul2025"] },
+    { topic:"Thermal Relationship – Define", repeats:2, papers:["1519","1520"], years:["Sep2021","Jun2023"] },
+    { topic:"Diathesis – Definition", repeats:2, papers:["1251","1250"], years:["Aug2013","Feb2016"] },
+    { topic:"Kent's Observation No.1 – Short", repeats:2, papers:["1519"], years:["Dec2022","Jun2024"] },
+    { topic:"Bowel Nosode – Define", repeats:1, papers:["1520"], years:["Oct2025"] },
+    { topic:"Acute Miasm – Short note", repeats:1, papers:["1519"], years:["Oct2025"] },
+    { topic:"Intercurrent Remedy", repeats:1, papers:["1519"], years:["Jun2024"] },
+    { topic:"Simillimum vs Similimum", repeats:1, papers:["1250"], years:["Feb2019"] },
+    { topic:"Pothos Foetidus – Keynotes", repeats:1, papers:["1251"], years:["Feb2009"] },
+    { topic:"Tautopathy – Define", repeats:1, papers:["1520"], years:["Jan2024"] },
+  ]
+};
+
+// ═══════════════════════════════════
+//  STATE
+// ═══════════════════════════════════
+let currentMark = 15;
+let currentFreq = 'all';
+
+// ═══════════════════════════════════
+//  INIT
+// ═══════════════════════════════════
+function init() {
+  // Counts
+  [15,5,2].forEach(m => {
+    document.getElementById(`count-${m}`).textContent = DATA[m].length + ' topics';
+  });
+
+  // Global stats
+  const all = [...DATA[15], ...DATA[5], ...DATA[2]];
+  document.getElementById('total-topics').textContent = all.length;
+  document.getElementById('total-appearances').textContent = all.reduce((a,b)=>a+b.repeats,0);
+  document.getElementById('highest-repeat').textContent = Math.max(...all.map(x=>x.repeats));
+
+  switchTab(15);
+}
+
+function switchTab(mark) {
+  currentMark = mark;
+  [15,5,2].forEach(m => {
+    const el = document.getElementById(`tab-${m}`);
+    el.classList.toggle('active', m === mark);
+  });
+  currentFreq = 'all';
+  document.querySelectorAll('.freq-btn').forEach(b => b.classList.toggle('active', b.dataset.freq==='all'));
+  document.getElementById('search-input').value = '';
+  applyFilters();
+}
+
+function setFreq(f) {
+  currentFreq = f;
+  document.querySelectorAll('.freq-btn').forEach(b => b.classList.toggle('active', b.dataset.freq===f));
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  let items = DATA[currentMark].filter(item => {
+    const matchSearch = !q || item.topic.toLowerCase().includes(q);
+    const r = item.repeats;
+    const matchFreq =
+      currentFreq === 'all'  ? true :
+      currentFreq === '6+'   ? r >= 6 :
+      currentFreq === '4-5'  ? r >= 4 && r <= 5 :
+      currentFreq === '3'    ? r === 3 :
+      currentFreq === '1-2'  ? r <= 2 : true;
+    return matchSearch && matchFreq;
+  });
+
+  document.getElementById('sb-count').textContent = items.length;
+  document.getElementById('sb-apps').textContent = items.reduce((a,b)=>a+b.repeats,0);
+  renderList(items);
+}
+
+// ═══════════════════════════════════
+//  RENDER
+// ═══════════════════════════════════
+function priority(r) {
+  if (r >= 6) return 'high';
+  if (r >= 3) return 'medium';
+  return 'low';
+}
+
+function priorityLabel(r) {
+  if (r >= 6) return 'High Priority';
+  if (r >= 3) return 'Must Know';
+  return 'Occasional';
+}
+
+function renderList(items) {
+  const list = document.getElementById('q-list');
+
+  if (!items.length) {
+    list.innerHTML = `<div class="empty">
+      <span class="empty-icon">🔍</span>
+      <h3>No topics found</h3>
+      <p>Try adjusting your search or filters</p>
+    </div>`;
+    return;
+  }
+
+  list.innerHTML = items.map((item, i) => {
+    const prio = priority(item.repeats);
+    const papersStr = [...new Set(item.papers)].map(p => `<span class="pi-tag">Paper ${p}</span>`).join('');
+    const yearsHtml = item.years.map(y => `<span class="year-tag">${y}</span>`).join('');
+
+    return `
+    <div class="q-card ${prio}" onclick="toggleCard(this)">
+      <div class="q-header">
+        <div class="repeat-badge">
+          <span class="rnum">${item.repeats}</span>
+          <span class="rtxt">times</span>
+        </div>
+        <div class="q-meta">
+          <div class="q-topic">${item.topic}</div>
+          <div class="badge-row">
+            <span class="pri-pill">${priorityLabel(item.repeats)}</span>
+            ${[...new Set(item.papers)].map(p=>`<span class="paper-pill">Paper ${p}</span>`).join('')}
+          </div>
+        </div>
+        <div class="chevron">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="q-body">
+        <div class="q-body-inner">
+          <div class="years-label">Appeared in exams</div>
+          <div class="years-grid">${yearsHtml}</div>
+          <div class="paper-info">
+            <strong>Papers:</strong> ${papersStr}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCard(card) {
+  const wasOpen = card.classList.contains('open');
+  // close all
+  document.querySelectorAll('.q-card.open').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) card.classList.add('open');
+}
+
+init();
+<\/script>
+</body>
+</html>
+</script>
+<script type="text/plain" id="p3"><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BHMS Community Medicine – Question Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0d1a;
+    --surface: #16162a;
+    --surface2: #1e1e38;
+    --border: #2d2d4e;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --dim: #6b7280;
+    --accent: #6d28d9;
+    --accent-light: #a78bfa;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    font-family: 'Source Serif 4', Georgia, serif;
+    color: var(--text);
+    padding-bottom: 60px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(160deg,#1a1040 0%,#2d1b6e 50%,#1a1040 100%);
+    padding: 28px 20px 22px;
+    text-align: center;
+    border-bottom: 2px solid #6d28d9;
+  }
+  .header-sub {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--accent-light);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #fff;
+    font-size: clamp(17px,5vw,26px);
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+  .header-desc {
+    color: #c4b5fd;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 3px 11px;
+  }
+  .legend-label { font-weight: 700; font-size: 12px; }
+  .legend-desc  { color: var(--accent-light); font-size: 11px; }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 16px 0;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: #9ca3af;
+    font-weight: 400;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'Source Serif 4', Georgia, serif;
+    transition: all 0.18s;
+  }
+  .tab-btn.active {
+    color: #fff;
+    font-weight: 700;
+  }
+  .tab-count { margin-left: 6px; font-size: 11px; opacity: 0.8; }
+
+  /* ── CONTROLS ── */
+  .controls {
+    max-width: 760px;
+    margin: 14px auto 0;
+    padding: 0 14px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 150px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    font-family: 'Source Serif 4', Georgia, serif;
+  }
+  .filter-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: #9ca3af;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'Source Serif 4', Georgia, serif;
+    transition: all 0.15s;
+  }
+  .filter-btn.active { color: #fff; border-width: 2px; }
+
+  /* ── STAT BAR ── */
+  .stat-bar {
+    max-width: 760px;
+    margin: 10px auto 0;
+    padding: 0 14px;
+  }
+  .stat-bar-inner {
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 9px 14px;
+    color: var(--muted);
+    font-size: 12px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .stat-bar-inner strong { color: var(--text); }
+  .stat-sort { margin-left: auto; color: #6d28d9; }
+
+  /* ── CARDS ── */
+  .cards {
+    max-width: 760px;
+    margin: 12px auto 0;
+    padding: 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .card {
+    border-radius: 12px;
+    padding: 13px 15px;
+    cursor: pointer;
+    transition: box-shadow 0.15s;
+    border-width: 2px;
+    border-style: solid;
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .card-left { flex: 1; }
+  .card-tags { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 7px; }
+  .tag {
+    color: #fff;
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .card-topic { font-weight: 700; font-size: 14.5px; color: #1e293b; line-height: 1.4; }
+  .card-arrow { color: #64748b; font-size: 18px; user-select: none; padding-top: 2px; }
+
+  .card-body {
+    margin-top: 11px;
+    padding-top: 11px;
+    border-top-style: dashed;
+    border-top-width: 1px;
+  }
+  .card-body-label { font-size: 12px; color: #475569; margin-bottom: 7px; font-weight: 600; }
+  .years-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+  .year-chip {
+    background: #fff;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    color: #1e293b;
+    font-weight: 500;
+    border-width: 1px;
+    border-style: solid;
+  }
+
+  .empty { text-align: center; color: #6b7280; padding: 40px; font-size: 15px; }
+
+  .footer { text-align: center; margin-top: 28px; color: #4b5563; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-sub">Tamil Nadu Dr. MGR Medical University</div>
+  <h1>BHMS – Community Medicine</h1>
+  <div class="header-desc">Repeated Questions Bank · Sub Codes 1255 &amp; 1524 · 2009–2025</div>
+  <div class="legend">
+    <div class="legend-item"><span class="legend-label" style="color:#ef4444">🔥 Very High</span><span class="legend-desc">6+</span></div>
+    <div class="legend-item"><span class="legend-label" style="color:#f97316">⚡ High</span><span class="legend-desc">4–5</span></div>
+    <div class="legend-item"><span class="legend-label" style="color:#eab308">⭐ Medium</span><span class="legend-desc">3×</span></div>
+    <div class="legend-item"><span class="legend-label" style="color:#22c55e">✓ Low</span><span class="legend-desc">1–2</span></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs" id="tabs"></div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <input class="search-input" id="searchInput" placeholder="🔍  Search topic..." oninput="render()" />
+  <button class="filter-btn" data-filter="all" onclick="setFilter('all')">All</button>
+  <button class="filter-btn" data-filter="very_high" onclick="setFilter('very_high')">🔥 6+</button>
+  <button class="filter-btn" data-filter="high" onclick="setFilter('high')">⚡ 4–5</button>
+  <button class="filter-btn" data-filter="medium" onclick="setFilter('medium')">⭐ 3×</button>
+  <button class="filter-btn" data-filter="low" onclick="setFilter('low')">✓ 1–2</button>
+</div>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-bar-inner" id="statBar"></div>
+</div>
+
+<!-- CARDS -->
+<div class="cards" id="cards"></div>
+
+<div class="footer">Tap any card to see year-wise appearances · Corrected &amp; verified data · 2009–2025</div>
+
+<script>
+const DATA = {
+  "15 Marks": [
+    { topic:"Indicators of Health", years:["Aug 2009 (1255)","Feb 2012 (1255)","Feb 2015 (1255)","Feb 2019 (1255)","Jun 2024 (1524)"], count:5 },
+    { topic:"Family Planning / Contraceptive Methods", years:["Feb 2009 (1255)","Aug 2010 (1255)","Feb 2012 (1255)","Feb 2014 (1255)","Feb 2019 (1255)"], count:5 },
+    { topic:"Purification of Water / Large Scale Water Treatment", years:["Feb 2010 (1255)","Feb 2014 (1255)","Aug 2018 (1255)","Feb 2022 (1524)","Jun 2024 (1524)"], count:5 },
+    { topic:"Disaster Management (Earthquake / Flood)", years:["Feb 2009 (1255)","Aug 2013 (1255)","Aug 2014 (1255)","Sep 2021 (1255)","May 2022 (1524)"], count:5 },
+    { topic:"Epidemiology & Cohort / Analytical Study", years:["Aug 2015 (1255)","Feb 2020 (1255)","Dec 2020 (1255)","May 2022 (1524)","Jan 2024 (1524)"], count:5 },
+    { topic:"Nutritional Problems in Public Health / India", years:["Aug 2010 (1255)","Feb 2016 (1255)","Feb 2020 (1255)","Dec 2020 (1255)"], count:4 },
+    { topic:"ESI Act – Scope, Benefits, Administration", years:["Feb 2017 (1255)","Feb 2022 (1255)","Dec 2022 (1524)","Jan 2024 (1524)"], count:4 },
+    { topic:"Methods of Health Education", years:["Feb 2009 (1255)","Aug 2018 (1255)","Feb 2022 (1524)"], count:3 },
+    { topic:"Excreta / Sewage Disposal Methods", years:["Aug 2012 (1255)","Feb 2016 (1255)","Aug 2016 (1255)"], count:3 },
+    { topic:"Health Planning in India", years:["Feb 2017 (1255)","Aug 2019 (1255)"], count:2 },
+    { topic:"Acute Diarrhoeal Disease & Management", years:["Aug 2014 (1255)","Dec 2020 (1524)"], count:2 },
+    { topic:"Sewage Treatment Plant / Modern STP", years:["Dec 2020 (1524)","Oct 2025 (1524)"], count:2 },
+    { topic:"Epidemiology of AIDS / STDs", years:["Aug 2016 (1255)","Feb 2022 (1524)"], count:2 },
+    { topic:"Hospital Waste Management", years:["Aug 2017 (1255)"], count:1 },
+    { topic:"National Rural Health Mission (NRHM)", years:["Dec 2022 (1524)"], count:1 },
+    { topic:"Occupational Hazards / Pneumoconiosis", years:["Feb 2015 (1255)"], count:1 },
+    { topic:"Experimental Epidemiology", years:["Oct 2025 (1524)"], count:1 },
+    { topic:"Cancer – Epidemiology & Prevention (NCD)", years:["Jul 2025 (1524)"], count:1 },
+    { topic:"Nutritional Anaemia / Deficiency Disorders", years:["Jul 2025 (1524)"], count:1 },
+  ],
+  "5 Marks": [
+    { topic:"Low Birth Weight", years:["Feb 2009 (1255)","Feb 2012 (1255)","Aug 2015 (1255)","Sep 2021 (1255)","May 2022 (1255)","May 2022 (1524)","Jan 2024 (1524)"], count:7 },
+    { topic:"Pasteurization of Milk", years:["Aug 2010 (1255)","Aug 2013 (1255)","Feb 2015 (1255)","Feb 2019 (1255)","Aug 2019 (1255)","Dec 2020 (1524)","Jul 2025 (1524)"], count:7 },
+    { topic:"Oxidation Pond", years:["Feb 2009 (1255)","Feb 2014 (1255)","Aug 2016 (1255)","Feb 2019 (1255)","Jun 2023 (1524)"], count:5 },
+    { topic:"Levels of Prevention", years:["Aug 2010 (1255)","Feb 2020 (1255)","Dec 2020 (1255)","May 2022 (1524)","Jul 2025 (1524)"], count:5 },
+    { topic:"Hardness of Water", years:["Aug 2009 (1255)","Aug 2012 (1255)","Feb 2016 (1255)","May 2022 (1255)","Jul 2025 (1524)"], count:5 },
+    { topic:"Obesity", years:["Aug 2010 (1255)","Feb 2013 (1255)","Feb 2014 (1255)","Feb 2019 (1255)","Jun 2024 (1524)"], count:5 },
+    { topic:"Bhore Committee", years:["Aug 2009 (1255)","Aug 2017 (1255)","Feb 2020 (1255)","Dec 2020 (1255)","Jul 2025 (1524)"], count:5 },
+    { topic:"WHO – Structure & Functions", years:["Feb 2013 (1255)","Aug 2015 (1255)","Aug 2018 (1255)","May 2022 (1255)","Jun 2023 (1524)"], count:5 },
+    { topic:"Growth Chart", years:["Aug 2010 (1255)","Aug 2014 (1255)","Feb 2017 (1255)","Aug 2018 (1255)","May 2022 (1255)"], count:5 },
+    { topic:"Positive Health", years:["Feb 2012 (1255)","Feb 2013 (1255)","Aug 2016 (1255)","Feb 2019 (1255)","Sep 2021 (1255)"], count:5 },
+    { topic:"Vaccines / Types of Vaccines", years:["Aug 2010 (1255)","Aug 2014 (1255)","Dec 2020 (1524)","Oct 2025 (1524)"], count:4 },
+    { topic:"Lathyrism", years:["Feb 2013 (1255)","Aug 2018 (1255)","Feb 2022 (1524)","Oct 2025 (1524)"], count:4 },
+    { topic:"Functions of PHC", years:["Feb 2013 (1255)","Feb 2014 (1255)","May 2022 (1524)","Jun 2023 (1524)"], count:4 },
+    { topic:"Vitamin A Deficiency", years:["Aug 2010 (1255)","Aug 2015 (1255)","Dec 2022 (1524)","Jul 2025 (1524)"], count:4 },
+    { topic:"Immunization Schedule / National Schedule", years:["Aug 2016 (1255)","May 2022 (1524)","Jun 2023 (1524)"], count:3 },
+    { topic:"Silicosis", years:["Aug 2015 (1255)","Aug 2018 (1255)","Dec 2022 (1524)"], count:3 },
+    { topic:"Dengue – Types & Prevention / Control", years:["Aug 2015 (1255)","Feb 2022 (1524)","Jan 2024 (1524)"], count:3 },
+    { topic:"Pulse Polio Immunization", years:["Aug 2013 (1255)","Feb 2016 (1255)","May 2022 (1524)"], count:3 },
+    { topic:"Demographic Cycle", years:["Feb 2010 (1255)","May 2022 (1255)","Dec 2022 (1524)"], count:3 },
+    { topic:"NRHM – Plan of Action", years:["Feb 2015 (1255)","Feb 2022 (1255)","Jul 2025 (1524)"], count:3 },
+    { topic:"Mudaliar Committee", years:["Aug 2014 (1255)","Aug 2019 (1255)","Jun 2024 (1524)"], count:3 },
+    { topic:"Vision 2020", years:["Feb 2016 (1255)","Feb 2022 (1524)","Jul 2025 (1524)"], count:3 },
+    { topic:"Pneumoconiosis", years:["Feb 2020 (1255)","Dec 2020 (1255)","Jul 2025 (1524)"], count:3 },
+    { topic:"ORS / Oral Rehydration", years:["Feb 2010 (1255)","Feb 2015 (1255)","Jul 2025 (1524)"], count:3 },
+    { topic:"Antenatal Care", years:["Feb 2017 (1255)","Dec 2022 (1524)"], count:2 },
+    { topic:"Cold Chain", years:["Feb 2009 (1255)","Feb 2015 (1255)"], count:2 },
+    { topic:"Occupational Hazards", years:["Feb 2018 (1255)","Feb 2022 (1524)"], count:2 },
+    { topic:"Air Pollutants", years:["Feb 2016 (1255)","May 2022 (1524)"], count:2 },
+    { topic:"Natural History of Disease", years:["Aug 2019 (1255)","Jun 2024 (1524)"], count:2 },
+    { topic:"Nosocomial / Hospital-Acquired Infection", years:["Aug 2013 (1255)","Dec 2022 (1524)"], count:2 },
+    { topic:"Infant Mortality Rate", years:["Dec 2020 (1524)","Oct 2025 (1524)"], count:2 },
+    { topic:"Composting", years:["Feb 2015 (1255)","May 2022 (1524)"], count:2 },
+    { topic:"Prevalence", years:["Feb 2013 (1255)","Jul 2025 (1524)"], count:2 },
+    { topic:"Iodine Deficiency / IDD Control", years:["Oct 2025 (1524)"], count:1 },
+    { topic:"School Health Programme", years:["Aug 2017 (1255)"], count:1 },
+    { topic:"ICDS Scheme", years:["Feb 2019 (1255)"], count:1 },
+    { topic:"Screening Criteria / Types", years:["Aug 2019 (1255)"], count:1 },
+    { topic:"Epidemiological Triad", years:["Feb 2010 (1255)"], count:1 },
+    { topic:"Iceberg of Disease", years:["Aug 2013 (1255)"], count:1 },
+    { topic:"Balanced Diet", years:["Aug 2014 (1255)"], count:1 },
+    { topic:"Food Fortification", years:["Aug 2016 (1255)"], count:1 },
+    { topic:"Disinfectants / Disinfection", years:["Feb 2018 (1255)"], count:1 },
+    { topic:"Ventilation / Types of Ventilation", years:["Feb 2018 (1255)"], count:1 },
+    { topic:"Sanitation Barrier", years:["May 2022 (1255)"], count:1 },
+  ],
+  "2 Marks": [
+    { topic:"Herd Immunity", years:["Aug 2012 (1255)","Feb 2019 (1255)","Feb 2020 (1255)","Dec 2020 (1255)","Feb 2022 (1524)","Dec 2022 (1524)"], count:6 },
+    { topic:"Cold Chain", years:["Aug 2009 (1255)","Aug 2010 (1255)","Aug 2013 (1255)","Aug 2019 (1255)","Feb 2018 (1255)","Dec 2022 (1524)"], count:6 },
+    { topic:"Emerging / Re-emerging Diseases", years:["Aug 2009 (1255)","Feb 2010 (1255)","Aug 2013 (1255)","Feb 2019 (1255)","Feb 2020 (1255)","Oct 2025 (1524)"], count:6 },
+    { topic:"Zoonoses / Zoonosis", years:["Feb 2013 (1255)","Aug 2018 (1255)","Feb 2019 (1255)","Feb 2020 (1255)","Dec 2020 (1255)","Jul 2025 (1524)"], count:6 },
+    { topic:"Define Health", years:["Feb 2009 (1255)","Aug 2009 (1255)","Dec 2022 (1524)","Jun 2023 (1524)","Jan 2024 (1524)"], count:5 },
+    { topic:"Koplik's Spots", years:["Aug 2010 (1255)","Aug 2012 (1255)","Feb 2018 (1255)","Jun 2023 (1524)","Jan 2024 (1524)"], count:5 },
+    { topic:"Quarantine", years:["Aug 2009 (1255)","Aug 2010 (1255)","Aug 2013 (1255)","Aug 2014 (1255)","Dec 2020 (1524)"], count:5 },
+    { topic:"Balanced Diet", years:["Aug 2010 (1255)","Aug 2012 (1255)","Aug 2018 (1255)","May 2022 (1255)","May 2022 (1524)"], count:5 },
+    { topic:"Eligible Couple", years:["Feb 2010 (1255)","Aug 2010 (1255)","Aug 2013 (1255)","Aug 2014 (1255)","Feb 2018 (1255)"], count:5 },
+    { topic:"Comfort Zone", years:["Feb 2009 (1255)","Aug 2015 (1255)","Feb 2017 (1255)","May 2022 (1524)","Jun 2024 (1524)"], count:5 },
+    { topic:"Weaning", years:["Aug 2010 (1255)","Feb 2012 (1255)","Feb 2022 (1524)","Jan 2024 (1524)"], count:4 },
+    { topic:"Blocked Flea", years:["Aug 2009 (1255)","Aug 2013 (1255)","Feb 2019 (1255)","Feb 2022 (1524)"], count:4 },
+    { topic:"Pie Chart", years:["Aug 2012 (1255)","Feb 2018 (1255)","Feb 2022 (1524)","Jan 2024 (1524)"], count:4 },
+    { topic:"Secondary Attack Rate", years:["Feb 2010 (1255)","Feb 2014 (1255)","Aug 2015 (1255)","Feb 2022 (1524)"], count:4 },
+    { topic:"Sanitation Barrier", years:["Feb 2014 (1255)","May 2022 (1255)","May 2022 (1524)","Jun 2024 (1524)"], count:4 },
+    { topic:"Ergonomics", years:["Feb 2015 (1255)","Feb 2017 (1255)","May 2022 (1524)","Jul 2025 (1524)"], count:4 },
+    { topic:"Incubation Period", years:["Aug 2013 (1255)","Feb 2018 (1255)","Dec 2022 (1524)"], count:3 },
+    { topic:"Sullivan's Index", years:["Aug 2010 (1255)","Aug 2015 (1255)","Jul 2025 (1524)"], count:3 },
+    { topic:"Antiseptic", years:["Feb 2012 (1255)","Feb 2013 (1255)","Jun 2023 (1524)"], count:3 },
+    { topic:"Aflatoxin", years:["Feb 2013 (1255)","Feb 2016 (1255)","Oct 2025 (1524)"], count:3 },
+    { topic:"ORS / Oral Rehydration Salt", years:["Feb 2013 (1255)","Feb 2018 (1255)","May 2022 (1524)"], count:3 },
+    { topic:"Mid Day Meal Scheme", years:["Feb 2009 (1255)","Feb 2022 (1524)","Jan 2024 (1524)"], count:3 },
+    { topic:"Iceberg of Disease", years:["Feb 2010 (1255)","Aug 2016 (1255)","Feb 2018 (1255)"], count:3 },
+    { topic:"Isolation", years:["Feb 2016 (1255)","Aug 2016 (1255)","Feb 2022 (1524)"], count:3 },
+    { topic:"Re-emerging Diseases", years:["Feb 2010 (1255)","Feb 2014 (1255)","Dec 2022 (1524)"], count:3 },
+    { topic:"Pictogram / Pictograph", years:["Feb 2012 (1255)","Feb 2013 (1255)","Feb 2016 (1255)"], count:3 },
+    { topic:"Prevalence", years:["Aug 2021 (1255)","May 2022 (1255)","Oct 2025 (1524)"], count:3 },
+    { topic:"Census", years:["Aug 2013 (1255)","Feb 2019 (1255)","Jun 2024 (1524)"], count:3 },
+    { topic:"Target Couple", years:["Feb 2010 (1255)","Feb 2014 (1255)","Feb 2019 (1255)"], count:3 },
+    { topic:"Anganwadi Worker", years:["Aug 2009 (1255)","Feb 2016 (1255)","Jan 2024 (1524)"], count:3 },
+    { topic:"Zoogleal Layer", years:["Dec 2020 (1524)","Oct 2025 (1524)"], count:2 },
+    { topic:"Phleomorphism / Pleomorphism", years:["Dec 2020 (1524)","Jun 2023 (1524)"], count:2 },
+    { topic:"Pearl Index", years:["Feb 2015 (1255)","Jan 2024 (1524)"], count:2 },
+    { topic:"Rooming In", years:["Dec 2020 (1524)","Dec 2022 (1524)"], count:2 },
+    { topic:"UNICEF", years:["Feb 2009 (1255)","Dec 2020 (1524)"], count:2 },
+    { topic:"Triage", years:["Feb 2015 (1255)","Dec 2022 (1524)"], count:2 },
+    { topic:"BMI", years:["Feb 2017 (1255)","Jul 2025 (1524)"], count:2 },
+    { topic:"DDT", years:["Jun 2023 (1524)","Jun 2024 (1524)"], count:2 },
+    { topic:"Relative Risk", years:["Aug 2016 (1255)","Aug 2018 (1255)"], count:2 },
+    { topic:"Superchlorination", years:["Feb 2016 (1255)","Jan 2024 (1524)"], count:2 },
+    { topic:"Mean & Median", years:["Sep 2021 (1255)","Dec 2022 (1524)"], count:2 },
+    { topic:"ASHA", years:["Aug 2013 (1255)","Oct 2025 (1524)"], count:2 },
+    { topic:"Sewage (Define)", years:["Dec 2020 (1524)","Oct 2025 (1524)"], count:2 },
+    { topic:"Vitamin A / Bitot's Spot", years:["Aug 2015 (1255)","Oct 2025 (1524)"], count:2 },
+    { topic:"Secular Trend", years:["Aug 2016 (1255)","Jun 2024 (1524)"], count:2 },
+    { topic:"BCG Vaccine", years:["Feb 2013 (1255)","Dec 2022 (1524)"], count:2 },
+    { topic:"Life Expectancy", years:["Feb 2017 (1255)","Jun 2024 (1524)"], count:2 },
+    { topic:"Infant Mortality Rate", years:["Feb 2010 (1255)","May 2022 (1524)"], count:2 },
+    { topic:"Byssinosis", years:["Aug 2018 (1255)","Jul 2025 (1524)"], count:2 },
+    { topic:"Overcrowding", years:["Feb 2013 (1255)","Aug 2019 (1255)"], count:2 },
+    { topic:"Bonding", years:["Dec 2020 (1524)","Jun 2024 (1524)"], count:2 },
+    { topic:"Paris Green", years:["Feb 2016 (1255)","Aug 2019 (1255)"], count:2 },
+    { topic:"Condom", years:["Jun 2023 (1524)"], count:1 },
+    { topic:"ILO", years:["Dec 2020 (1524)"], count:1 },
+    { topic:"Dietary Fibre", years:["Aug 2018 (1255)"], count:1 },
+    { topic:"Beriberi", years:["Feb 2013 (1255)"], count:1 },
+    { topic:"Marasmus", years:["Feb 2015 (1255)"], count:1 },
+    { topic:"PAP Smear", years:["Feb 2017 (1255)"], count:1 },
+    { topic:"BMR / Basal Metabolic Rate", years:["Aug 2019 (1255)"], count:1 },
+    { topic:"Annual Parasite Index", years:["Feb 2020 (1255)"], count:1 },
+    { topic:"DALY & HALE", years:["Dec 2020 (1524)"], count:1 },
+    { topic:"Scatter Diagram", years:["Sep 2021 (1255)"], count:1 },
+    { topic:"Human Development Index", years:["Dec 2022 (1524)"], count:1 },
+  ],
+};
+
+const TAB_META = {
+  "15 Marks": { color:"#7c3aed", emoji:"📝" },
+  "5 Marks":  { color:"#0369a1", emoji:"📋" },
+  "2 Marks":  { color:"#047857", emoji:"✏️" },
+};
+
+function repeatMeta(count) {
+  if (count >= 6) return { bg:"#fef2f2", border:"#ef4444", tag:"#dc2626", label:"🔥 Very High" };
+  if (count >= 4) return { bg:"#fff7ed", border:"#f97316", tag:"#ea580c", label:"⚡ High" };
+  if (count >= 3) return { bg:"#fefce8", border:"#eab308", tag:"#ca8a04", label:"⭐ Medium" };
+  return           { bg:"#f0fdf4", border:"#22c55e", tag:"#16a34a", label:"✓ Low" };
+}
+
+let activeTab    = "15 Marks";
+let activeFilter = "all";
+let expanded     = {};
+
+// Build tabs
+const tabsEl = document.getElementById("tabs");
+Object.entries(TAB_META).forEach(([t, m]) => {
+  const btn = document.createElement("button");
+  btn.className = "tab-btn" + (t === activeTab ? " active" : "");
+  btn.id = "tab-" + t;
+  btn.innerHTML = `${m.emoji} ${t}<span class="tab-count">(${DATA[t].length})</span>`;
+  btn.onclick = () => switchTab(t);
+  tabsEl.appendChild(btn);
+});
+
+function switchTab(t) {
+  document.getElementById("tab-" + activeTab).classList.remove("active");
+  document.getElementById("tab-" + activeTab).style.borderColor = "";
+  document.getElementById("tab-" + activeTab).style.background  = "";
+  document.getElementById("tab-" + activeTab).style.color       = "";
+
+  activeTab = t;
+  activeFilter = "all";
+  expanded = {};
+  document.getElementById("searchInput").value = "";
+
+  const btn = document.getElementById("tab-" + t);
+  btn.classList.add("active");
+  styleActiveTab();
+  styleActiveFilter();
+  render();
+}
+
+function styleActiveTab() {
+  Object.entries(TAB_META).forEach(([t, m]) => {
+    const btn = document.getElementById("tab-" + t);
+    if (t === activeTab) {
+      btn.style.borderColor = m.color;
+      btn.style.background  = m.color;
+      btn.style.color       = "#fff";
+    } else {
+      btn.style.borderColor = "";
+      btn.style.background  = "";
+      btn.style.color       = "";
+    }
+  });
+}
+
+function setFilter(f) {
+  activeFilter = f;
+  expanded = {};
+  styleActiveFilter();
+  render();
+}
+
+function styleActiveFilter() {
+  const color = TAB_META[activeTab].color;
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    const f = btn.dataset.filter;
+    if (f === activeFilter) {
+      btn.style.borderColor = color;
+      btn.style.borderWidth = "2px";
+      btn.style.background  = color;
+      btn.style.color       = "#fff";
+    } else {
+      btn.style.borderColor = "";
+      btn.style.borderWidth = "";
+      btn.style.background  = "";
+      btn.style.color       = "";
+    }
+  });
+}
+
+function getFiltered() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  return DATA[activeTab]
+    .filter(q => {
+      if (activeFilter === "very_high") return q.count >= 6;
+      if (activeFilter === "high")      return q.count >= 4 && q.count < 6;
+      if (activeFilter === "medium")    return q.count === 3;
+      if (activeFilter === "low")       return q.count <= 2;
+      return true;
+    })
+    .filter(q => q.topic.toLowerCase().includes(search))
+    .sort((a, b) => b.count - a.count);
+}
+
+function render() {
+  const filtered = getFiltered();
+  const meta = TAB_META[activeTab];
+  const totalCount = DATA[activeTab].reduce((s,q) => s + q.count, 0);
+
+  // stat bar
+  document.getElementById("statBar").innerHTML =
+    `<span>Showing <strong>${filtered.length}</strong> topics</span>
+     <span>Total appearances <strong>${totalCount}</strong></span>
+     <span class="stat-sort">Sorted by frequency ↓</span>`;
+
+  // cards
+  const cardsEl = document.getElementById("cards");
+  if (filtered.length === 0) {
+    cardsEl.innerHTML = `<div class="empty">No topics found for this filter.</div>`;
+    return;
+  }
+
+  cardsEl.innerHTML = filtered.map((q, i) => {
+    const rm = repeatMeta(q.count);
+    const open = expanded[i];
+    return `
+      <div class="card" data-i="${i}"
+        style="background:${rm.bg};border-color:${rm.border};${open ? `box-shadow:0 4px 16px ${rm.border}44` : ''}">
+        <div class="card-top">
+          <div class="card-left">
+            <div class="card-tags">
+              <span class="tag" style="background:${rm.tag}">${rm.label}</span>
+              <span class="tag" style="background:${meta.color}">${q.count}× repeated</span>
+            </div>
+            <div class="card-topic">${q.topic}</div>
+          </div>
+          <div class="card-arrow">${open ? "▲" : "▼"}</div>
+        </div>
+        ${open ? `
+        <div class="card-body" style="border-top-color:${rm.border}">
+          <div class="card-body-label">📅 Appeared in:</div>
+          <div class="years-wrap">
+            ${q.years.map(y => `<span class="year-chip" style="border-color:${rm.border}">${y}</span>`).join("")}
+          </div>
+        </div>` : ""}
+      </div>`;
+  }).join("");
+
+  cardsEl.querySelectorAll(".card").forEach(card => {
+    card.onclick = () => {
+      const i = +card.dataset.i;
+      expanded[i] = !expanded[i];
+      render();
+    };
+  });
+}
+
+// Init
+styleActiveTab();
+styleActiveFilter();
+render();
+<\/script>
+</body>
+</html>
+</script>
+<script type="text/plain" id="p4"><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BHMS Question Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #060612;
+  --bg2: #0a0a1a;
+  --surface: rgba(255,255,255,0.04);
+  --surface2: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #f0eeff;
+  --text2: #9891b8;
+  --text3: #5e587a;
+  --amber: #f59e0b;
+  --amber2: #fbbf24;
+  --violet: #8b5cf6;
+  --violet2: #a78bfa;
+  --cyan: #06b6d4;
+  --rose: #f43f5e;
+  --green: #10b981;
+  --orange: #fb923c;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* BG MESH */
+.bg-mesh{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(139,92,246,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 20%, rgba(6,182,212,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 50% 100%, rgba(245,158,11,0.06) 0%, transparent 60%);
+}
+.noise{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* WRAP */
+.wrap{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:0 16px 80px;}
+
+/* HEADER */
+.header{
+  text-align:center;padding:40px 0 28px;
+}
+.header-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);
+  border-radius:20px;padding:5px 14px;font-size:11px;font-weight:500;
+  color:var(--violet2);letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:16px;
+  animation:fadeDown .6s ease both;
+}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--violet2);
+  animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+
+.header h1{
+  font-family:'Syne',sans-serif;font-size:clamp(22px,6vw,28px);font-weight:800;
+  line-height:1.15;letter-spacing:-.02em;
+  background:linear-gradient(135deg,#fff 0%,#c4b5fd 40%,#fbbf24 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:fadeDown .6s .1s ease both;
+}
+.header p{
+  margin-top:8px;font-size:13px;color:var(--text2);font-weight:300;
+  animation:fadeDown .6s .2s ease both;
+}
+
+/* STAT PILLS */
+.stat-row{
+  display:flex;gap:8px;justify-content:center;margin-top:20px;flex-wrap:wrap;
+  animation:fadeDown .6s .3s ease both;
+}
+.stat-pill{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:8px 16px;text-align:center;
+}
+.stat-pill .num{
+  font-family:'Syne',sans-serif;font-size:20px;font-weight:700;
+  background:linear-gradient(135deg,var(--amber2),var(--orange));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-pill .lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-top:1px;}
+
+/* MARK TABS */
+.tabs{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;
+  margin:24px 0;
+  animation:fadeUp .6s .35s ease both;
+}
+.tab{
+  position:relative;border-radius:16px;padding:14px 8px;
+  text-align:center;cursor:pointer;border:1px solid var(--border);
+  background:var(--surface);
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);
+  overflow:hidden;
+}
+.tab::before{
+  content:'';position:absolute;inset:-1px;border-radius:17px;
+  background:var(--tab-glow,transparent);opacity:0;
+  transition:opacity .3s;z-index:0;
+}
+.tab.active::before{opacity:1;}
+.tab-inner{position:relative;z-index:1;}
+.tab-count{
+  font-family:'Syne',sans-serif;font-size:22px;font-weight:800;
+  background:var(--tab-grad,linear-gradient(135deg,#fff,#ccc));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.tab-label{font-size:11px;color:var(--text2);margin-top:2px;font-weight:500;}
+.tab-sub{font-size:10px;color:var(--text3);margin-top:1px;}
+
+.tab-15{--tab-grad:linear-gradient(135deg,#f43f5e,#fb923c);--tab-glow:linear-gradient(135deg,rgba(244,63,94,0.25),rgba(251,146,60,0.15));}
+.tab-5 {--tab-grad:linear-gradient(135deg,#8b5cf6,#06b6d4);--tab-glow:linear-gradient(135deg,rgba(139,92,246,0.25),rgba(6,182,212,0.15));}
+.tab-2 {--tab-grad:linear-gradient(135deg,#10b981,#06b6d4);--tab-glow:linear-gradient(135deg,rgba(16,185,129,0.25),rgba(6,182,212,0.15));}
+
+.tab.active{
+  transform:translateY(-3px);
+  box-shadow:0 8px 32px -4px var(--tab-shadow,rgba(139,92,246,0.3));
+  border-color:var(--tab-border,rgba(139,92,246,0.4));
+}
+.tab-15.active{--tab-shadow:rgba(244,63,94,0.35);--tab-border:rgba(244,63,94,0.4);}
+.tab-5.active {--tab-shadow:rgba(139,92,246,0.35);--tab-border:rgba(139,92,246,0.4);}
+.tab-2.active {--tab-shadow:rgba(16,185,129,0.35);--tab-border:rgba(16,185,129,0.4);}
+
+/* STICKY FILTERS */
+.sticky-zone{
+  position:sticky;top:0;z-index:50;
+  padding:12px 0 8px;
+  background:linear-gradient(to bottom,rgba(6,6,18,0.98) 80%,transparent);
+  backdrop-filter:blur(12px);
+}
+
+/* SEARCH */
+.search-wrap{position:relative;margin-bottom:10px;}
+.search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.4;}
+.search-wrap input{
+  width:100%;background:var(--surface2);border:1px solid var(--border2);
+  border-radius:14px;padding:12px 14px 12px 42px;
+  font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);
+  outline:none;transition:all .2s;
+}
+.search-wrap input::placeholder{color:var(--text3);}
+.search-wrap input:focus{
+  border-color:rgba(139,92,246,0.5);
+  box-shadow:0 0 0 3px rgba(139,92,246,0.1);
+  background:rgba(255,255,255,0.08);
+}
+
+/* FREQ PILLS */
+.freq-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;}
+.freq-row::-webkit-scrollbar{display:none;}
+.fpill{
+  flex-shrink:0;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:500;
+  border:1px solid var(--border);background:var(--surface);color:var(--text2);
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.fpill:hover{border-color:var(--border2);color:var(--text);}
+.fpill.active{
+  background:rgba(139,92,246,0.2);border-color:rgba(139,92,246,0.5);
+  color:var(--violet2);box-shadow:0 0 12px -2px rgba(139,92,246,0.3);
+}
+
+/* META ROW */
+.meta-row{
+  display:flex;justify-content:space-between;align-items:center;
+  margin:14px 0 10px;font-size:12px;color:var(--text3);
+}
+.meta-row span b{color:var(--text2);}
+.sort-btn{
+  display:flex;align-items:center;gap:4px;cursor:pointer;
+  color:var(--text2);font-size:12px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:4px 10px;
+}
+
+/* CARDS */
+.cards{display:flex;flex-direction:column;gap:10px;}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  transition:all .25s ease;
+  animation:fadeUp .4s ease both;
+}
+.card:hover{
+  border-color:var(--border2);
+  box-shadow:0 4px 24px -4px rgba(0,0,0,0.4);
+  transform:translateY(-1px);
+}
+.card.expanded{
+  border-color:rgba(245,158,11,0.25);
+  box-shadow:0 0 0 1px rgba(245,158,11,0.1), 0 8px 32px -4px rgba(0,0,0,0.5);
+}
+
+.card-head{
+  display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.card-left{display:flex;align-items:center;gap:10px;flex:1;min-width:0;}
+.priority-dot{
+  width:8px;height:8px;border-radius:50%;flex-shrink:0;
+  box-shadow:0 0 6px currentColor;
+}
+.dot-high{color:#f43f5e;background:#f43f5e;}
+.dot-med {color:#f59e0b;background:#f59e0b;}
+.dot-low {color:#10b981;background:#10b981;}
+
+.card-topic{
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:600;
+  color:var(--text);line-height:1.3;flex:1;
+}
+
+.card-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+
+.rep-badge{
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  padding:4px 10px;border-radius:20px;
+  background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);
+  color:var(--amber2);white-space:nowrap;
+}
+.rep-badge.high{background:rgba(244,63,94,0.15);border-color:rgba(244,63,94,0.3);color:#fb7185;}
+.rep-badge.med {background:rgba(245,158,11,0.15);border-color:rgba(245,158,11,0.3);color:var(--amber2);}
+.rep-badge.low {background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.25);color:#34d399;}
+
+.chevron{
+  width:20px;height:20px;border-radius:50%;
+  background:var(--surface2);display:flex;align-items:center;justify-content:center;
+  transition:transform .3s ease;color:var(--text3);flex-shrink:0;
+}
+.chevron.open{transform:rotate(180deg);}
+
+.card-body{
+  overflow:hidden;
+  max-height:0;
+  transition:max-height .35s cubic-bezier(.4,0,.2,1);
+}
+.card-body.open{max-height:500px;}
+
+.card-inner{padding:0 16px 16px;}
+.divider{height:1px;background:var(--border);margin-bottom:14px;}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.info-box{
+  background:rgba(0,0,0,0.2);border:1px solid var(--border);
+  border-radius:12px;padding:10px;
+}
+.info-box .ib-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.info-box .ib-val{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text);}
+.info-box .ib-val.amber{color:var(--amber2);}
+.info-box .ib-val.rose{color:#fb7185;}
+.info-box .ib-val.green{color:#34d399;}
+.info-box .ib-val.violet{color:var(--violet2);}
+
+.years-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+.years-wrap{display:flex;flex-wrap:wrap;gap:5px;}
+.year-chip{
+  font-size:11px;font-weight:500;
+  padding:4px 10px;border-radius:8px;
+  background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);
+  color:var(--violet2);
+}
+
+/* PRIORITY BADGE IN CARD */
+.priority-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+  padding:3px 8px;border-radius:6px;
+}
+.pb-high{background:rgba(244,63,94,0.12);color:#fb7185;border:1px solid rgba(244,63,94,0.2);}
+.pb-med {background:rgba(245,158,11,0.12);color:var(--amber2);border:1px solid rgba(245,158,11,0.2);}
+.pb-low {background:rgba(16,185,129,0.1);color:#34d399;border:1px solid rgba(16,185,129,0.18);}
+
+/* EMPTY STATE */
+.empty{
+  text-align:center;padding:60px 20px;
+  animation:fadeUp .4s ease both;
+}
+.empty-icon{font-size:48px;margin-bottom:16px;opacity:.3;}
+.empty h3{font-family:'Syne',sans-serif;font-size:18px;color:var(--text2);margin-bottom:8px;}
+.empty p{font-size:13px;color:var(--text3);}
+
+/* LOADER */
+.loader{
+  display:flex;justify-content:center;padding:40px;
+}
+.loader-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--violet2);
+  margin:0 4px;
+  animation:bounce .8s ease-in-out infinite;
+}
+.loader-dot:nth-child(2){animation-delay:.15s;}
+.loader-dot:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);}40%{transform:translateY(-10px);}}
+
+/* SECTION HEADER */
+.section-header{
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+  animation:fadeUp .4s .1s ease both;
+}
+.section-line{flex:1;height:1px;background:var(--border);}
+.section-title{
+  font-family:'Syne',sans-serif;font-size:12px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;
+  padding:4px 12px;border-radius:20px;
+  background:var(--surface2);border:1px solid var(--border2);
+  color:var(--text2);
+}
+
+/* ANIMATIONS */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* FOOTER */
+.footer{
+  text-align:center;padding:32px 0 0;font-size:11px;color:var(--text3);
+  animation:fadeUp .6s .5s ease both;
+}
+.footer span{color:var(--text2);}
+
+/* COUNTER ANIM */
+.count-anim{display:inline-block;animation:countPop .4s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes countPop{from{opacity:0;transform:scale(.5);}to{opacity:1;transform:scale(1);}}
+</style>
+</head>
+<body>
+<div class="bg-mesh"></div>
+<div class="noise"></div>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge">
+      <div class="pulse-dot"></div>
+      Tamil Nadu Dr. MGR Medical University
+    </div>
+    <h1>BHMS Organon &amp;<br/>Philosophy Q-Bank</h1>
+    <p>Repeated Questions · All Papers Combined · Cross-Verified</p>
+
+    <div class="stat-row" id="statRow">
+      <div class="stat-pill">
+        <div class="num" id="totalTopics">0</div>
+        <div class="lbl">Total Topics</div>
+      </div>
+      <div class="stat-pill">
+        <div class="num" id="totalAppear">0</div>
+        <div class="lbl">Appearances</div>
+      </div>
+      <div class="stat-pill">
+        <div class="num" id="highPriority">0</div>
+        <div class="lbl">High Priority</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARK TABS -->
+  <div class="tabs">
+    <div class="tab tab-15 active" onclick="setTab('15')" id="tab-15">
+      <div class="tab-inner">
+        <div class="tab-count" id="cnt-15">—</div>
+        <div class="tab-label">15 Marks</div>
+        <div class="tab-sub">Essay</div>
+      </div>
+    </div>
+    <div class="tab tab-5" onclick="setTab('5')" id="tab-5">
+      <div class="tab-inner">
+        <div class="tab-count" id="cnt-5">—</div>
+        <div class="tab-label">5 Marks</div>
+        <div class="tab-sub">Short Notes</div>
+      </div>
+    </div>
+    <div class="tab tab-2" onclick="setTab('2')" id="tab-2">
+      <div class="tab-inner">
+        <div class="tab-count" id="cnt-2">—</div>
+        <div class="tab-label">2 Marks</div>
+        <div class="tab-sub">Short Ans</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY ZONE -->
+  <div class="sticky-zone">
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Search topics…" oninput="applyFilters()"/>
+    </div>
+    <div class="freq-row" id="freqRow">
+      <div class="fpill active" onclick="setFreq('all',this)">All</div>
+      <div class="fpill" onclick="setFreq('6+',this)">6× &amp; above</div>
+      <div class="fpill" onclick="setFreq('4-5',this)">4–5×</div>
+      <div class="fpill" onclick="setFreq('3',this)">3×</div>
+      <div class="fpill" onclick="setFreq('1-2',this)">1–2×</div>
+    </div>
+  </div>
+
+  <!-- META -->
+  <div class="meta-row">
+    <span>Showing <b id="showCount">0</b> topics · <b id="showAppear">0</b> appearances</span>
+    <div class="sort-btn" onclick="toggleSort()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M3 6h18M7 12h10M11 18h2"/>
+      </svg>
+      <span id="sortLabel">Freq ↓</span>
+    </div>
+  </div>
+
+  <!-- CARDS CONTAINER -->
+  <div id="cardsWrap"></div>
+
+  <div class="footer">
+    Built for <span>BHMS Final Year</span> · All 4 Papers · 2009–2024
+  </div>
+
+</div>
+
+<script>
+/* ═══════════════════════ DATA ═══════════════════════ */
+const DATA = {
+  "15": [
+    {topic:"Psora – Evolution / Concept / Characteristics / Treatment",repeats:8,priority:"High",years:["Dec-20","Sep-21","Feb-22","May-22","Jun-23","Jan-24","Feb-16","Aug-16"]},
+    {topic:"Simple Substance – Qualities & Nature (Kent)",repeats:6,priority:"High",years:["Feb-09","Feb-10","Feb-15","Dec-20","Sep-21","Jan-24"]},
+    {topic:"Scope of Homoeopathy",repeats:4,priority:"High",years:["Aug-13","Aug-14","Feb-20","Aug-18"]},
+    {topic:"Remedy Reaction / Prognosis after Medicine",repeats:4,priority:"High",years:["Aug-15","Aug-17","Feb-13","Aug-14"]},
+    {topic:"Prophylaxis in Homoeopathy",repeats:4,priority:"High",years:["Aug-09","Feb-13","Aug-14","Feb-20"]},
+    {topic:"Kent's 12 Observations & Follow-up Treatment",repeats:4,priority:"High",years:["Feb-09","May-22","Aug-12","Feb-17"]},
+    {topic:"Mental Disease – Types & Treatment",repeats:4,priority:"High",years:["Dec-20","Aug-16","Dec-20(LR)","Sep-21"]},
+    {topic:"One-Sided Disease – Types & Management",repeats:4,priority:"High",years:["Feb-22","Feb-18","Aug-16","Aug-15"]},
+    {topic:"Second Prescription – Types",repeats:4,priority:"High",years:["Feb-15","Feb-17","Oct-22","Dec-22"]},
+    {topic:"Case Taking Method",repeats:3,priority:"High",years:["Jun-23","May-22","Aug-17"]},
+    {topic:"Chronic Disease – Theory / Evolution",repeats:3,priority:"High",years:["Dec-20","Sep-21","Feb-19"]},
+    {topic:"General Pathology of Homoeopathy",repeats:3,priority:"High",years:["Aug-10","Aug-12","Feb-16"]},
+    {topic:"Homoeopathic Aggravation – Concept & Reduction",repeats:3,priority:"High",years:["May-22","Aug-17","Sep-21"]},
+    {topic:"Intermittent Disease – Types & Treatment",repeats:3,priority:"High",years:["Jan-24","Feb-16","Aug-19"]},
+    {topic:"Logic of Homoeopathy",repeats:3,priority:"High",years:["Dec-22","Sep-21","Oct-22"]},
+    {topic:"Sycosis – Salient Features / Manifestations",repeats:3,priority:"High",years:["Feb-09","Aug-09","Aug-13"]},
+    {topic:"Selection of Potency & Repetition of Dose",repeats:2,priority:"Medium",years:["Feb-17","Feb-13"]},
+    {topic:"Susceptibility",repeats:2,priority:"Medium",years:["Feb-10","Aug-18"]},
+    {topic:"Deflected Current",repeats:2,priority:"Medium",years:["Aug-10","Aug-12"]},
+    {topic:"Vital Force Theory",repeats:2,priority:"Medium",years:["Dec-20(LR)","Dec-20"]},
+    {topic:"Modus Operandi of Homoeopathic Cure",repeats:2,priority:"Medium",years:["Jan-24","Aug-10"]},
+    {topic:"Antipsoric Management – Mental / Intermittent / Alternating",repeats:2,priority:"Medium",years:["May-22","Dec-22"]},
+    {topic:"Miasmatic Cause – Mode of Infection & Pathogenesis",repeats:2,priority:"Medium",years:["Sep-21","Oct-22"]},
+    {topic:"Hahnemannian vs Modern Classification of Disease",repeats:2,priority:"Medium",years:["Aug-10","Feb-15"]},
+    {topic:"Renewed Dynamization Method",repeats:2,priority:"Medium",years:["Aug-10","Aug-15"]},
+    {topic:"Dynamic Pharmacology – Rational Evaluation",repeats:2,priority:"Medium",years:["Aug-11","Feb-15"]},
+    {topic:"Clinical Histories – Importance",repeats:2,priority:"Medium",years:["Aug-14","Feb-14"]},
+    {topic:"Palliation – Concept, Types, Consequences",repeats:2,priority:"Medium",years:["Aug-19","Feb-09"]},
+    {topic:"Greek Medicine & Principles",repeats:2,priority:"Medium",years:["Feb-18","Feb-19"]},
+    {topic:"Constitution, Temperament & Diathesis",repeats:2,priority:"Medium",years:["Feb-20","Feb-10"]},
+    {topic:"Art of Case Taking",repeats:2,priority:"Medium",years:["Aug-17","Feb-20"]},
+    {topic:"Physician – Qualities & Knowledge",repeats:2,priority:"Medium",years:["Feb-22","Sep-21"]},
+    {topic:"\"There are no diseases, but sick people\"",repeats:2,priority:"Medium",years:["Sep-21","Oct-22"]},
+    {topic:"Suppression of External Lesions & Chronic Internal Maladies",repeats:2,priority:"Medium",years:["Aug-18","Aug-16"]},
+    {topic:"Comparative Miasmatic Concept of Psora – Kent vs Roberts",repeats:1,priority:"Low",years:["Feb-16"]},
+    {topic:"Knowledge of Medicines – Richard Hughes",repeats:1,priority:"Low",years:["May-22"]},
+    {topic:"Homoeopathy & Fundamental Laws",repeats:1,priority:"Low",years:["Feb-14"]},
+    {topic:"Genius of Homoeopathy",repeats:1,priority:"Low",years:["Feb-14"]},
+    {topic:"Five Considerations for Choice of Dose",repeats:1,priority:"Low",years:["Aug-13"]},
+    {topic:"Bacteria are the Results of Disease",repeats:1,priority:"Low",years:["Feb-13"]},
+    {topic:"Modern Medication & Homoeopathic Principles",repeats:1,priority:"Low",years:["Aug-13"]},
+    {topic:"Doctrine of Signature",repeats:1,priority:"Low",years:["Feb-19"]},
+    {topic:"\"The House Which the Man Lives In\"",repeats:1,priority:"Low",years:["Feb-18"]},
+    {topic:"Hahnemann's Contributions to Medicine",repeats:1,priority:"Low",years:["Feb-19"]},
+    {topic:"Kent & Boenninghausen – Life & Contributions",repeats:1,priority:"Low",years:["Aug-19"]},
+    {topic:"Homoeopathy – Science & Art",repeats:1,priority:"Low",years:["Feb-18"]},
+    {topic:"Role of Mental Disposition in Treatment",repeats:1,priority:"Low",years:["Dec-20"]},
+  ],
+  "5": [
+    {topic:"Sycotic Miasm – Characteristics / Mental / Skin / Complication",repeats:7,priority:"High",years:["Feb-09","Feb-10","Aug-15","Feb-22","Aug-22","Feb-16","Aug-22(1022)"]},
+    {topic:"Logic / Inductive Logic",repeats:7,priority:"High",years:["Feb-09","Aug-21","May-22","Aug-16","Feb-17","Jun-23","Oct-22"]},
+    {topic:"Suppression",repeats:6,priority:"High",years:["Dec-22","May-22","Jan-24","Feb-18","Aug-19","Oct-22"]},
+    {topic:"Psora – Deficiency / Latent / Occidental",repeats:6,priority:"High",years:["Feb-16","Aug-16","Jun-23","Sep-21","Aug-22","Oct-22"]},
+    {topic:"Tubercular Miasm – Characteristics / Indications",repeats:6,priority:"High",years:["Feb-09","Aug-09","Dec-20","Sep-21","May-22","Jun-23"]},
+    {topic:"Temperament – Types",repeats:6,priority:"High",years:["Feb-09","Aug-09","Feb-12","Aug-12","Feb-16","Dec-22"]},
+    {topic:"Susceptibility / Nature of Susceptibility",repeats:6,priority:"High",years:["Feb-10","Feb-13","Feb-18","Aug-19","May-22","Aug-21"]},
+    {topic:"Remedy Reaction",repeats:5,priority:"High",years:["Dec-20","Sep-21","Aug-19","Feb-22","Oct-22"]},
+    {topic:"Anamnesis – Importance",repeats:5,priority:"High",years:["Feb-13","Aug-13","Feb-14","Aug-15","Sep-21"]},
+    {topic:"The Sick",repeats:5,priority:"High",years:["Sep-21","Dec-20","Aug-15","Feb-20","Oct-22"]},
+    {topic:"Record Keeping",repeats:5,priority:"High",years:["Dec-20","Aug-12","Feb-15","Feb-20","Oct-22"]},
+    {topic:"Deflected Current / H.A. Roberts",repeats:5,priority:"High",years:["Feb-09","Aug-10","Aug-12","Dec-20","Jun-23"]},
+    {topic:"Selection of Potency",repeats:5,priority:"High",years:["Feb-22","May-22","Jun-23","Feb-16","Aug-22"]},
+    {topic:"Idiosyncrasy",repeats:5,priority:"High",years:["Feb-09","Aug-09","Feb-13","Aug-16","Jun-23"]},
+    {topic:"Homoeopathic Aggravation",repeats:5,priority:"High",years:["Feb-22","May-22","Aug-16","Aug-17","Dec-20"]},
+    {topic:"Alternating Disease / Medicine",repeats:5,priority:"High",years:["Feb-22","May-22","Aug-16","Dec-22","Jun-23"]},
+    {topic:"Management of Epidemic Disease",repeats:5,priority:"High",years:["Feb-22","May-22","Dec-20","Feb-18","Aug-19"]},
+    {topic:"Posology / Types of Doses",repeats:5,priority:"High",years:["Feb-09","Dec-22","Feb-17","Feb-20","Jan-24"]},
+    {topic:"Diet & Regimen",repeats:5,priority:"High",years:["Aug-16","Feb-18","Aug-18","Aug-19","Jan-24"]},
+    {topic:"Therapeutic Nihilism",repeats:4,priority:"High",years:["Feb-10","Aug-12","Aug-14","May-22"]},
+    {topic:"Genus Epidemicus",repeats:4,priority:"High",years:["Aug-17","Jun-23","Feb-15","Feb-22"]},
+    {topic:"Palliation / Law of Palliation",repeats:4,priority:"High",years:["Aug-09","Aug-12","Feb-14","Aug-15"]},
+    {topic:"Homoeopathicity",repeats:4,priority:"High",years:["Aug-10","Aug-13","Feb-14","Feb-15"]},
+    {topic:"Second Prescription",repeats:4,priority:"High",years:["Dec-20","Sep-21","May-22","Dec-22"]},
+    {topic:"Limitation of Homoeopathy",repeats:4,priority:"High",years:["Feb-15","Jan-24","Sep-21","Aug-16"]},
+    {topic:"Complement / Similar Remedy",repeats:4,priority:"High",years:["Sep-21","Jun-23","Feb-22","Aug-22"]},
+    {topic:"Vital Energy / Vital Principle",repeats:4,priority:"High",years:["Sep-21","Feb-22","Aug-15","Feb-16"]},
+    {topic:"Inductive Logic",repeats:4,priority:"High",years:["Sep-21","May-22","Aug-16","Feb-17"]},
+    {topic:"Intercurrent Remedy",repeats:4,priority:"High",years:["Aug-13","Feb-15","Aug-17","Sep-21"]},
+    {topic:"Constitution – Types & Importance",repeats:4,priority:"High",years:["Jan-24","Oct-22","Feb-16","Aug-19"]},
+    {topic:"Repetition of Remedies",repeats:4,priority:"High",years:["Aug-09","Aug-12","Feb-15","Dec-20"]},
+    {topic:"Individualization",repeats:4,priority:"High",years:["Feb-18","Aug-19","Jun-23","Feb-22"]},
+    {topic:"Analysis / Grading of Symptoms",repeats:4,priority:"High",years:["Feb-16","Aug-18","Aug-19","Sep-21"]},
+    {topic:"Scope of Homoeopathy (5-mark)",repeats:4,priority:"High",years:["Feb-09","Feb-09(KU)","Aug-10","Aug-09"]},
+    {topic:"Modus Operandi of Cure",repeats:4,priority:"High",years:["Aug-10","Aug-11","Feb-15","Feb-17"]},
+    {topic:"Mongrel Sect",repeats:3,priority:"Medium",years:["Feb-09","Aug-16","Feb-20"]},
+    {topic:"Materialism",repeats:3,priority:"Medium",years:["Aug-12","Feb-17","Oct-22"]},
+    {topic:"Dake's Exposition / Therapeutic Methods",repeats:3,priority:"Medium",years:["Feb-14","Sep-21","Oct-22"]},
+    {topic:"Half Spiritual Miasm",repeats:3,priority:"Medium",years:["Feb-22","Jan-24","Aug-22"]},
+    {topic:"Over-Construction Miasm",repeats:3,priority:"Medium",years:["Dec-20","May-22","Aug-17"]},
+    {topic:"Substantialism",repeats:3,priority:"Medium",years:["Aug-10","Feb-16","Feb-22"]},
+    {topic:"Doctrine of Series in Degrees",repeats:3,priority:"Medium",years:["Aug-10","Feb-13","Aug-13"]},
+    {topic:"Clinical Histories",repeats:3,priority:"Medium",years:["Aug-14","Feb-14","Aug-13"]},
+    {topic:"Inner Man",repeats:3,priority:"Medium",years:["Sep-21","Feb-16","Jun-23"]},
+    {topic:"Disease Per Se",repeats:3,priority:"Medium",years:["Feb-13","Aug-15","Sep-21"]},
+    {topic:"Direction of Cure / Hering's Law",repeats:3,priority:"Medium",years:["Aug-10","Feb-13","Aug-13"]},
+    {topic:"Science of Therapeutics",repeats:3,priority:"Medium",years:["Dec-20","Jan-24","May-22"]},
+    {topic:"Local Application / External Application",repeats:3,priority:"Medium",years:["Aug-09","Aug-10","Feb-17"]},
+    {topic:"Simple Substance (5-mark)",repeats:3,priority:"Medium",years:["Aug-09","Feb-10","May-22"]},
+    {topic:"Homoeopathy & Allopathy",repeats:3,priority:"Medium",years:["Dec-20","May-22","Feb-15"]},
+    {topic:"Genius of Homoeopathy (5-mark)",repeats:3,priority:"Medium",years:["Feb-14","Feb-17","Oct-22"]},
+    {topic:"Propagation of Miasms",repeats:2,priority:"Medium",years:["Sep-21","Oct-22"]},
+    {topic:"Trio Miasmatic Medicines",repeats:2,priority:"Medium",years:["Dec-20","Jan-24"]},
+    {topic:"Mixed Miasmatic Disease",repeats:2,priority:"Medium",years:["Jan-24","Aug-19"]},
+    {topic:"Artificial Chronic Disease",repeats:2,priority:"Medium",years:["Jan-24","Aug-10"]},
+    {topic:"Fig Wart Miasm / Sycotic Fig Wart",repeats:3,priority:"Medium",years:["Jun-23","Jan-24","Oct-22"]},
+    {topic:"Second Best Remedy",repeats:3,priority:"Medium",years:["Aug-17","Oct-22","Aug-19"]},
+    {topic:"Expectant Treatment",repeats:2,priority:"Medium",years:["Aug-14","Sep-21"]},
+    {topic:"Epidemic Remedy",repeats:2,priority:"Medium",years:["Aug-13","Feb-14"]},
+    {topic:"Antidote",repeats:2,priority:"Medium",years:["Feb-10","Dec-20"]},
+    {topic:"Knowledge of Disease / Medicine",repeats:3,priority:"Medium",years:["Sep-21","Feb-22","Jan-24"]},
+    {topic:"Influx",repeats:2,priority:"Medium",years:["Feb-18","Feb-14"]},
+    {topic:"Drug Proving",repeats:3,priority:"Medium",years:["Aug-09","Feb-17","Aug-19"]},
+    {topic:"Animal Magnetism / Mesmerism",repeats:4,priority:"High",years:["Dec-20","Aug-10","Aug-11","Aug-16"]},
+    {topic:"Factors Modifying Health",repeats:4,priority:"High",years:["Feb-13","Aug-14","Feb-15","Aug-18"]},
+    {topic:"Spread of Homoeopathy in India",repeats:3,priority:"Medium",years:["Aug-11","Feb-15","Feb-20"]},
+    {topic:"Pseudo-Chronic Disease",repeats:3,priority:"Medium",years:["Aug-10","Aug-12","Feb-17"]},
+    {topic:"Organon – Construction / Editions",repeats:3,priority:"Medium",years:["Feb-22","Aug-11","Feb-16"]},
+    {topic:"Antipathy / Merits of Antipathy",repeats:4,priority:"High",years:["Aug-09","Feb-13","Aug-14","Feb-20"]},
+    {topic:"Recovery",repeats:3,priority:"Medium",years:["Dec-22","Sep-21","Feb-16"]},
+    {topic:"Homoeopathic Prophylaxis",repeats:4,priority:"High",years:["Aug-09","Feb-13","Aug-14","Aug-17"]},
+    {topic:"Concept of Health",repeats:3,priority:"Medium",years:["Aug-18","Sep-21","Oct-22"]},
+    {topic:"Dr. Boenninghausen – Contributions",repeats:3,priority:"Medium",years:["Aug-11","Feb-15","Aug-19"]},
+    {topic:"Dr. Hering – Contributions",repeats:3,priority:"Medium",years:["Feb-15","May-22","Aug-17"]},
+    {topic:"LM / 50 Millesimal Potency",repeats:5,priority:"High",years:["Feb-22","May-22","Aug-18","Aug-19","Jan-24"]},
+  ],
+  "2": [
+    {topic:"Cure",repeats:5,priority:"High",years:["Feb-10","Aug-09","Feb-09(KW)","Dec-20(LR)","Aug-13"]},
+    {topic:"Totality of Symptoms",repeats:5,priority:"High",years:["Dec-20","Feb-15","Aug-16","Dec-20(LR)","Feb-22"]},
+    {topic:"Metastasis",repeats:5,priority:"High",years:["Feb-10","Jun-23","Jan-24","Dec-20","Aug-19"]},
+    {topic:"Complement / Complementary Remedy",repeats:5,priority:"High",years:["May-22","Jun-23","Jan-24","Aug-19","Sep-21"]},
+    {topic:"Law of Growth / Direction of Growth",repeats:5,priority:"High",years:["Aug-10","Feb-10","May-22","Jun-23","Aug-18"]},
+    {topic:"Palliation",repeats:6,priority:"High",years:["Feb-09","Aug-09","Feb-12","Aug-12","Feb-22","Dec-20"]},
+    {topic:"Suppression",repeats:5,priority:"High",years:["Dec-20","Feb-22","May-22","Aug-09","Oct-22"]},
+    {topic:"Temperament",repeats:5,priority:"High",years:["Aug-09","Feb-10","Dec-22","May-22","Oct-22"]},
+    {topic:"Secondary Action",repeats:5,priority:"High",years:["Dec-20","Feb-22","May-22","Aug-18","Jan-24"]},
+    {topic:"Posology",repeats:5,priority:"High",years:["Feb-09","Dec-22","Oct-22","Feb-15","Jan-24"]},
+    {topic:"Characteristic Symptom",repeats:5,priority:"High",years:["Dec-20(LR)","Dec-22","Jun-23","Aug-12","Feb-22"]},
+    {topic:"Isopathy",repeats:5,priority:"High",years:["Dec-20","Feb-22","May-22","Aug-10","Aug-12"]},
+    {topic:"Apsoric / Apsoric Remedy",repeats:6,priority:"High",years:["Feb-09","Feb-15","Aug-21","Feb-22","Jan-24","Oct-22"]},
+    {topic:"Indisposition",repeats:5,priority:"High",years:["Aug-09","Aug-10","Aug-11","Jan-24","Feb-17"]},
+    {topic:"Constitution",repeats:4,priority:"High",years:["Dec-20","Feb-22","May-22","Oct-22"]},
+    {topic:"Primary Action",repeats:4,priority:"High",years:["Feb-22","May-22","Oct-22","Aug-16"]},
+    {topic:"Second Best Remedy",repeats:4,priority:"High",years:["Feb-22","Jan-24","Aug-21","Aug-17"]},
+    {topic:"Trinity of Life",repeats:5,priority:"High",years:["Feb-10","Aug-12","Feb-13","Aug-18","Dec-20"]},
+    {topic:"Tolle Causum",repeats:4,priority:"High",years:["Sep-21","Dec-20","Jun-23","Aug-19"]},
+    {topic:"Recovery",repeats:4,priority:"High",years:["Feb-09","Sep-21","Dec-20","Feb-13"]},
+    {topic:"Vis Medicatrix Naturae",repeats:3,priority:"Medium",years:["Sep-21","Dec-20","Feb-10"]},
+    {topic:"Idiosyncrasy",repeats:4,priority:"High",years:["Feb-09","Aug-09","Feb-22","Dec-20(LR)"]},
+    {topic:"Keynote Symptom",repeats:4,priority:"High",years:["Feb-09","Aug-12","Feb-14","Aug-15"]},
+    {topic:"Immunity / True Immunity",repeats:4,priority:"High",years:["Aug-12","Feb-13","Feb-15","Sep-21"]},
+    {topic:"Hering's Law of Cure",repeats:4,priority:"High",years:["Aug-12","Feb-13","Aug-17","May-22"]},
+    {topic:"Anamnesis",repeats:4,priority:"High",years:["Feb-20","Aug-17","Feb-19","Jan-24"]},
+    {topic:"Miasm",repeats:3,priority:"Medium",years:["Feb-09","Aug-09","Aug-15"]},
+    {topic:"Spurious Immunity",repeats:3,priority:"Medium",years:["Sep-21","Dec-20","Feb-17"]},
+    {topic:"Inner Man",repeats:4,priority:"High",years:["Sep-21","Dec-20","Feb-16","Jun-23"]},
+    {topic:"Vital Principle",repeats:3,priority:"Medium",years:["Sep-21","Aug-09","Aug-15"]},
+    {topic:"Dake's Phrases",repeats:2,priority:"Medium",years:["Sep-21","Dec-20"]},
+    {topic:"Placebo",repeats:3,priority:"Medium",years:["Aug-12","Aug-15","Feb-09"]},
+    {topic:"Day Book",repeats:2,priority:"Medium",years:["Aug-12","Aug-15"]},
+    {topic:"Acute Disease / Acute Miasm",repeats:4,priority:"High",years:["Feb-22","Aug-11","Aug-13","Dec-20(LR)"]},
+    {topic:"Genus Epidemicus",repeats:3,priority:"Medium",years:["Dec-20","Feb-15","Jun-23"]},
+    {topic:"Alternating Disease",repeats:3,priority:"Medium",years:["Feb-15","Feb-17","Aug-19"]},
+    {topic:"Disease Per Se",repeats:3,priority:"Medium",years:["Feb-10","Jun-23","Sep-21"]},
+    {topic:"Rational Medicine",repeats:4,priority:"High",years:["Feb-16","Feb-17","Jun-23","May-22"]},
+    {topic:"Idealism / Materialism",repeats:3,priority:"Medium",years:["Aug-12","Dec-22","Oct-22"]},
+    {topic:"St. Anthony's Fire",repeats:3,priority:"Medium",years:["Dec-22","Jan-24","Aug-16"]},
+    {topic:"Double Complex Disease",repeats:3,priority:"Medium",years:["Feb-15","Aug-12","Sep-21"]},
+    {topic:"Negative General",repeats:3,priority:"Medium",years:["Feb-16","Sep-21","Aug-19"]},
+    {topic:"Occidental Psora",repeats:3,priority:"Medium",years:["Jun-23","Jan-24","Oct-22"]},
+    {topic:"Fig Wart / Fig Wart Stigma",repeats:3,priority:"Medium",years:["Jun-23","Jan-24","Oct-22"]},
+    {topic:"Baths",repeats:3,priority:"Medium",years:["Dec-20","Jan-24","Dec-20(LR)"]},
+    {topic:"Diagnosis",repeats:3,priority:"Medium",years:["Feb-09","Feb-14","Aug-14"]},
+    {topic:"Lord Francis Bacon",repeats:3,priority:"Medium",years:["Feb-10","Feb-15","Jun-23"]},
+    {topic:"Moral Remedy",repeats:3,priority:"Medium",years:["Feb-17","Aug-17","Aug-18"]},
+    {topic:"Schein Symptoms",repeats:3,priority:"Medium",years:["Aug-11","Aug-15","Feb-18"]},
+    {topic:"Chinese Medicine",repeats:3,priority:"Medium",years:["Jun-23","Jan-24","May-22"]},
+    {topic:"Intermittent Disease",repeats:3,priority:"Medium",years:["Feb-22","Aug-11","Dec-20(LR)"]},
+    {topic:"Sole Indication of Remedy",repeats:2,priority:"Low",years:["Dec-20","May-22"]},
+    {topic:"Drug",repeats:2,priority:"Low",years:["Feb-22","Oct-22"]},
+    {topic:"General / Special Stimuli",repeats:2,priority:"Low",years:["Dec-20","Feb-22"]},
+    {topic:"Diathesis",repeats:2,priority:"Low",years:["Feb-17","Aug-18"]},
+    {topic:"Minimum Dose",repeats:2,priority:"Low",years:["Feb-10","Feb-14"]},
+    {topic:"Spurious Syphilis",repeats:2,priority:"Low",years:["Oct-22","Aug-17"]},
+    {topic:"Determinative Symptoms",repeats:2,priority:"Low",years:["Jan-24","Dec-22"]},
+    {topic:"Disease Aggravation",repeats:3,priority:"Medium",years:["Feb-22","Oct-22","Aug-16"]},
+    {topic:"Pathological Symptoms",repeats:3,priority:"Medium",years:["Dec-20","Feb-22","Aug-16"]},
+    {topic:"Galen / Contribution",repeats:2,priority:"Low",years:["Feb-13","Feb-14"]},
+    {topic:"Curantur / Curentur",repeats:1,priority:"Low",years:["Jan-24"]},
+    {topic:"Materia Medica Pura",repeats:1,priority:"Low",years:["Jan-24"]},
+  ]
+};
+
+/* ═══════════════════════ STATE ═══════════════════════ */
+let activeTab = "15";
+let activeFreq = "all";
+let searchQ = "";
+let sortDesc = true;
+let expandedCards = new Set();
+
+/* ═══════════════════════ INIT ═══════════════════════ */
+window.addEventListener('DOMContentLoaded', () => {
+  updateHeaderStats();
+  updateTabCounts();
+  render();
+});
+
+function updateHeaderStats() {
+  let total=0, appear=0, high=0;
+  ["15","5","2"].forEach(k => {
+    DATA[k].forEach(q => {
+      total++; appear += q.repeats;
+      if(q.priority==="High") high++;
+    });
+  });
+  animCount('totalTopics', total);
+  animCount('totalAppear', appear);
+  animCount('highPriority', high);
+}
+
+function updateTabCounts() {
+  ["15","5","2"].forEach(k => {
+    document.getElementById('cnt-'+k).textContent = DATA[k].length;
+  });
+}
+
+function animCount(id, target) {
+  const el = document.getElementById(id);
+  let start = 0;
+  const step = Math.ceil(target / 30);
+  const t = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = start;
+    if(start >= target) clearInterval(t);
+  }, 30);
+}
+
+/* ═══════════════════════ CONTROLS ═══════════════════════ */
+function setTab(t) {
+  activeTab = t;
+  expandedCards.clear();
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  document.getElementById('searchInput').value = '';
+  searchQ = '';
+  applyFilters();
+}
+
+function setFreq(f, el) {
+  activeFreq = f;
+  document.querySelectorAll('.fpill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+function toggleSort() {
+  sortDesc = !sortDesc;
+  document.getElementById('sortLabel').textContent = sortDesc ? 'Freq ↓' : 'Freq ↑';
+  applyFilters();
+}
+
+function applyFilters() {
+  searchQ = document.getElementById('searchInput').value.toLowerCase();
+  render();
+}
+
+function getFiltered() {
+  let list = [...DATA[activeTab]];
+  if(searchQ) list = list.filter(q => q.topic.toLowerCase().includes(searchQ));
+  if(activeFreq !== 'all') {
+    list = list.filter(q => {
+      if(activeFreq === '6+') return q.repeats >= 6;
+      if(activeFreq === '4-5') return q.repeats >= 4 && q.repeats <= 5;
+      if(activeFreq === '3') return q.repeats === 3;
+      if(activeFreq === '1-2') return q.repeats <= 2;
+    });
+  }
+  list.sort((a,b) => sortDesc ? b.repeats - a.repeats : a.repeats - b.repeats);
+  return list;
+}
+
+/* ═══════════════════════ RENDER ═══════════════════════ */
+function render() {
+  const list = getFiltered();
+  const totalAppear = list.reduce((s,q) => s+q.repeats, 0);
+  document.getElementById('showCount').textContent = list.length;
+  document.getElementById('showAppear').textContent = totalAppear;
+
+  const wrap = document.getElementById('cardsWrap');
+
+  if(list.length === 0) {
+    wrap.innerHTML = `<div class="empty">
+      <div class="empty-icon">🔍</div>
+      <h3>No topics found</h3>
+      <p>Try a different search or filter</p>
+    </div>`;
+    return;
+  }
+
+  const sectionMap = {"15":"Essay Questions","5":"Short Notes","2":"Short Answers"};
+  let html = `<div class="section-header">
+    <div class="section-line"></div>
+    <div class="section-title">${sectionMap[activeTab]}</div>
+    <div class="section-line"></div>
+  </div><div class="cards">`;
+
+  list.forEach((q,i) => {
+    const id = `card-${activeTab}-${i}`;
+    const isOpen = expandedCards.has(id);
+    const pb = q.priority === 'High' ? 'pb-high' : q.priority === 'Medium' ? 'pb-med' : 'pb-low';
+    const dotCls = q.priority === 'High' ? 'dot-high' : q.priority === 'Medium' ? 'dot-med' : 'dot-low';
+    const repCls = q.priority === 'High' ? 'high' : q.priority === 'Medium' ? 'med' : 'low';
+    const valCls = q.priority === 'High' ? 'rose' : q.priority === 'Medium' ? 'amber' : 'green';
+
+    const yearChips = q.years.map(y => `<span class="year-chip">${y}</span>`).join('');
+
+    html += `<div class="card ${isOpen?'expanded':''}" id="${id}" style="animation-delay:${i*0.03}s">
+      <div class="card-head" onclick="toggleCard('${id}')">
+        <div class="card-left">
+          <div class="priority-dot ${dotCls}"></div>
+          <div class="card-topic">${q.topic}</div>
+        </div>
+        <div class="card-right">
+          <span class="rep-badge ${repCls}">${q.repeats}×</span>
+          <div class="chevron ${isOpen?'open':''}">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="card-body ${isOpen?'open':''}">
+        <div class="card-inner">
+          <div class="divider"></div>
+          <div class="info-grid">
+            <div class="info-box">
+              <div class="ib-label">Repeats</div>
+              <div class="ib-val ${valCls}">${q.repeats} times</div>
+            </div>
+            <div class="info-box">
+              <div class="ib-label">Priority</div>
+              <div class="ib-val ${valCls}">${q.priority}</div>
+            </div>
+          </div>
+          <div class="info-box" style="margin-bottom:12px">
+            <div class="ib-label">Mark Type</div>
+            <div class="ib-val violet">${activeTab} Marks · ${sectionMap[activeTab]}</div>
+          </div>
+          <div class="years-label">Appeared in exams</div>
+          <div class="years-wrap">${yearChips}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+
+  html += '</div>';
+  wrap.innerHTML = html;
+}
+
+function toggleCard(id) {
+  if(expandedCards.has(id)) expandedCards.delete(id);
+  else expandedCards.add(id);
+
+  const card = document.getElementById(id);
+  const body = card.querySelector('.card-body');
+  const chevron = card.querySelector('.chevron');
+  const isOpen = expandedCards.has(id);
+
+  card.classList.toggle('expanded', isOpen);
+  body.classList.toggle('open', isOpen);
+  chevron.classList.toggle('open', isOpen);
+}
+<\/script>
+</body>
+</html>
+</script>
+
+<script>
+var active = 1;
+var scrollPos = {1:0,2:0,3:0,4:0};
+var loaded = {};
+
+function getHTML(n) {
+  return document.getElementById('p'+n).textContent;
+}
+
+function loadIframe(n) {
+  if (loaded[n]) return;
+  loaded[n] = true;
+  var ifr = document.getElementById('iframe'+n);
+  ifr.srcdoc = getHTML(n);
+  ifr.onload = function() {
+    var ldr = document.getElementById('loader'+n);
+    if (ldr) ldr.classList.add('done');
+    try {
+      ifr.contentWindow.addEventListener('scroll', function() {
+        if (n !== active) return;
+        document.getElementById('scrollTop').classList.toggle('show', ifr.contentWindow.scrollY > 200);
+      });
+    } catch(e) {}
+  };
+}
+
+function updateBar(n) {
+  var b = document.getElementById('tabBar');
+  b.style.marginLeft = ((n-1)*25)+'%';
+  b.style.width = '25%';
+}
+
+function switchTab(n) {
+  if (n === active) return;
+  try { scrollPos[active] = document.getElementById('iframe'+active).contentWindow.scrollY||0; } catch(e){}
+  document.getElementById('frame'+active).classList.remove('active');
+  document.querySelectorAll('.tab-pill').forEach(function(p){p.classList.remove('active');});
+  active = n;
+  document.getElementById('frame'+n).classList.add('active');
+  document.querySelector('[data-tab="'+n+'"]').classList.add('active');
+  loadIframe(n);
+  setTimeout(function(){
+    try {
+      var ifr = document.getElementById('iframe'+n);
+      if (scrollPos[n]) ifr.contentWindow.scrollTo(0, scrollPos[n]);
+    } catch(e){}
+  }, 80);
+  updateBar(n);
+  document.querySelector('[data-tab="'+n+'"]').scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  document.getElementById('scrollTop').classList.remove('show');
+}
+
+function scrollActiveTop() {
+  try { document.getElementById('iframe'+active).contentWindow.scrollTo({top:0,behavior:'smooth'}); } catch(e){}
+  document.getElementById('scrollTop').classList.remove('show');
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.altKey && e.key>='1' && e.key<='4') switchTab(+e.key);
+});
+
+// Load first tab immediately
+loadIframe(1);
+updateBar(1);
+// Preload rest
+setTimeout(function(){ [2,3,4].forEach(loadIframe); }, 1500);
+</script>
+</body>
+</html>
